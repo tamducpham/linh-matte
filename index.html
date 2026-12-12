@@ -320,6 +320,9 @@ button,a{touch-action:manipulation}
 .tag{display:inline-flex;flex-direction:column;align-items:center;padding:6px 14px;border-radius:14px;border:2px solid var(--line);background:var(--card);font-weight:800;font-size:15px;cursor:pointer;min-height:52px;line-height:1.2}
 .tag span{font:800 20px 'Baloo 2',sans-serif;color:var(--tom)}
 .tag.on{border-color:var(--tom);background:color-mix(in srgb,var(--tom) 12%,var(--card))}
+.shp{display:block}
+.tap.dim svg{opacity:.28}
+.shb.on{outline:3px solid var(--sun);outline-offset:2px;border-radius:14px}
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
 @keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 @keyframes rise{to{transform:translateY(-34px);opacity:0}}
@@ -337,17 +340,18 @@ button,a{touch-action:manipulation}
 <header class="top band">
   <div class="wrap hrow">
     <div id="hHome">
-      <h1>Linh lærer matte</h1>
-      <p>Matte for 1. til 3. trinn med bilder. Trykk for å utforske, trykk for å øve.</p>
+      <h1 id="hT">Linh lærer matte</h1>
+      <p id="hP">Matte for 1. til 3. trinn med bilder. Trykk for å utforske, trykk for å øve.</p>
     </div>
     <div id="hLesson" hidden>
-      <a class="pill" href="#">← Alle leksjoner</a>
+      <a class="pill" id="back" href="#">← Alle leksjoner</a>
       <h1 id="lt" style="margin-top:12px">Leksjon</h1>
       <p id="ls"></p>
     </div>
     <div class="hr">
-      <span class="pill"><svg class="st" viewBox="0 0 24 24"><use href="#star"/></svg><span class="tally" id="tally">0</span> stjerner</span>
+      <span class="pill"><svg class="st" viewBox="0 0 24 24"><use href="#star"/></svg><span class="tally" id="tally">0</span> <span id="stw">stjerner</span></span>
       <button class="pill" id="snd" type="button">Lyd: på</button>
+      <button class="pill" id="prog" type="button" lang="vi">Toán Việt Nam</button>
       <a class="pill go" id="next" href="#">Fortsett</a>
     </div>
   </div>
@@ -355,17 +359,17 @@ button,a{touch-action:manipulation}
 
 <main>
   <section id="home">
-    <div class="band" style="padding-bottom:0"><a class="wrap mixc" href="#blandet"><span><b>Blandet øving</b><span>10 oppgaver fra alle leksjonene. Svarer Linh feil, kommer en forklaring med bilder.</span></span><span class="mixp" aria-hidden="true"><svg class="ap" viewBox="0 0 40 44"><use href="#apple"/></svg><svg class="ap g" viewBox="0 0 40 44"><use href="#apple"/></svg><svg class="ap" viewBox="0 0 40 44"><use href="#apple"/></svg><span class="btn">Start →</span></span></a></div>
+    <div class="band" style="padding-bottom:0"><a class="wrap mixc" id="mixA" href="#blandet"><span><b id="mixB">Blandet øving</b><span id="mixS">10 oppgaver fra alle leksjonene. Svarer Linh feil, kommer en forklaring med bilder.</span></span><span class="mixp" aria-hidden="true"><svg class="ap" viewBox="0 0 40 44"><use href="#apple"/></svg><svg class="ap g" viewBox="0 0 40 44"><use href="#apple"/></svg><svg class="ap" viewBox="0 0 40 44"><use href="#apple"/></svg><span class="btn" id="mixG">Start →</span></span></a></div>
     <div class="band"><div class="wrap grades" id="grades"></div></div>
     <div class="band" style="background:var(--panel)">
       <div class="wrap par" lang="vi">
         <h2>Cho bố mẹ</h2>
         <div><h3>Mỗi ngày 10 đến 15 phút</h3><p>Học một bài khám phá, rồi luyện 5 câu. Ngắn mà đều đặn tốt hơn học dồn.</p></div>
-        <div><h3>Giống cách học ở trường Na Uy</h3><p>Dấu nhân là “·” (3 · 4), các cặp cộng thành 10 gọi là “tiervenner”, cộng qua 10 là “tierovergang”. 3 · 2 nghĩa là 3 nhóm, mỗi nhóm 2.</p></div>
+        <div><h3 id="parSH">Giống cách học ở trường Na Uy</h3><p id="parSP">Dấu nhân là “·” (3 · 4), các cặp cộng thành 10 gọi là “tiervenner”, cộng qua 10 là “tierovergang”. 3 · 2 nghĩa là 3 nhóm, mỗi nhóm 2.</p></div>
         <div><h3>Thêm đồ vật thật</h3><p>Sau bài trên máy, đếm kẹo, cúc áo, đũa trong nhà. Hỏi bé “Hvordan tenkte du?” (Con nghĩ thế nào?) và khen cách nghĩ.</p></div>
         <div><h3>Học theo 3 bước</h3><p>Đồ vật (táo, chấm) → hình ảnh → con số. Khi bé sai, app hiện lại đúng 3 bước đó bằng hình, rồi cho một câu cùng dạng với số khác để bé luyện ngay.</p></div>
         <div><h3>Mở trên iPad</h3><p>Mở link trong Safari, bấm nút Chia sẻ, chọn “Thêm vào MH chính”. App sẽ có biểu tượng riêng như một ứng dụng.</p></div>
-        <div><h3>Đọc to</h3><p>Trang đọc số bằng tiếng Na Uy nếu máy có giọng Na Uy (iPad, iPhone thường có sẵn). Nếu không có, chỉ nghe tiếng “ting”.</p></div>
+        <div><h3>Đọc to</h3><p id="parRP">Trang đọc số bằng tiếng Na Uy nếu máy có giọng Na Uy (iPad, iPhone thường có sẵn). Nếu không có, chỉ nghe tiếng “ting”.</p></div>
       </div>
     </div>
   </section>
@@ -374,7 +378,7 @@ button,a{touch-action:manipulation}
     <div class="wrap lg">
       <div class="stage" id="stage"></div>
       <aside class="side">
-        <button class="practice" id="prac" type="button"><b>Øv: 10 oppgaver</b><span id="pbest"></span></button>
+        <button class="practice" id="prac" type="button"><b id="pracT">Øv: 10 oppgaver</b><span id="pbest"></span></button>
         <button class="btn ghost" id="expl" type="button" hidden>Tilbake til å utforske</button>
         <div id="tips" class="side"></div>
       </aside>
@@ -394,8 +398,8 @@ const no=n=>n<20?N[n]:n===100?'hundre':TENS[Math.floor(n/10)]+(n%10?N[n%10]:'');
 const ep=n=>n===1?'eple':'epler';
 
 const KEY='linh-toan-v1';
-const S={best:{},sound:true};
-try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.best)S.best=o.best;if(o.sound===false)S.sound=false}catch(e){}
+const S={best:{},sound:true,prog:'no'};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');if(o.best)S.best=o.best;if(o.sound===false)S.sound=false;if(o.prog==='vn')S.prog='vn'}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 let timers=[];
 const stopT=()=>{timers.forEach(clearInterval);timers=[]};
@@ -403,13 +407,13 @@ const stopT=()=>{timers.forEach(clearInterval);timers=[]};
 let ac=null;
 const tone=(fs,d=.12)=>{if(!S.sound)return;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();fs.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*d;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.22,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d*1.6);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d*1.8)})}catch(e){}};
 const good=()=>tone([523,659,784]),bad=()=>tone([233,196],.16),tick=()=>tone([700],.07);
-const say=t=>{if(!S.sound)return;try{const ss=window.speechSynthesis;if(!ss)return;const v=ss.getVoices().find(v=>/^(nb|no|nn)/i.test(v.lang));if(!v)return;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.9;ss.speak(u)}catch(e){}};
+const say=t=>{if(!S.sound)return;try{const ss=window.speechSynthesis;if(!ss)return;const re=S.prog==='vn'?/^vi/i:/^(nb|no|nn)/i,v=ss.getVoices().find(v=>re.test(v.lang));if(!v)return;ss.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=v;u.lang=v.lang;u.rate=.9;ss.speak(u)}catch(e){}};
 
 const apple=(c='')=>`<svg class="ap ${c}" viewBox="0 0 40 44" aria-hidden="true"><use href="#apple"/></svg>`;
 const apples=(n,c='')=>range(n).map(()=>apple(c)).join('');
 const starI=(x='')=>`<svg class="st ${x}" viewBox="0 0 24 24" aria-hidden="true"><use href="#star"/></svg>`;
 const frame=cells=>`<div class="frame">${range(10).map(i=>`<i>${cells[i]?`<b class="dot ${cells[i]}"></b>`:''}</i>`).join('')}</div>`;
-const stp=(k,v,label)=>`<div class="stp"><span>${label}</span><button type="button" data-a="${k}" data-d="-1" aria-label="Færre: ${label}">−</button><b>${v}</b><button type="button" data-a="${k}" data-d="1" aria-label="Flere: ${label}">+</button></div>`;
+const stp=(k,v,label)=>`<div class="stp"><span>${label}</span><button type="button" data-a="${k}" data-d="-1" aria-label="${S.prog==='vn'?'Bớt':'Færre'}: ${label}">−</button><b>${v}</b><button type="button" data-a="${k}" data-d="1" aria-label="${S.prog==='vn'?'Thêm':'Flere'}: ${label}">+</button></div>`;
 const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
 const arr=(a,b)=>`<div class="arr" style="--c:${a}">${range(b).map(r=>range(a).map(()=>`<i class="${r%2?'o':''}"></i>`).join('')).join('')}</div>`;
 const tenCells=(a,b,moved)=>{const k=10-a;const A=range(10).map(i=>i<a?'r':moved?'b mv':'');const B=range(10).map(i=>i<(moved?b-k:b)?'b':'');return frame(A)+frame(B)};
@@ -533,7 +537,7 @@ const pick=a=>a[rnd(0,a.length-1)];
 const pg=a=>{const g=pick(a),q=g();q.g=g;return q};
 const near=(ans,lo,hi,step=1)=>{const s=new Set([ans]);for(const x of shuf([ans-step,ans+step,ans-1,ans+1,ans-2,ans+2,ans+3])){if(s.size>=3)break;if(x>=lo&&x<=hi)s.add(x)}let x=lo;while(s.size<3)s.add(x++);return shuf([...s])};
 const napp=items=>`<div class="tray wide">${items.map(o=>o==='+'?'<span class="plus">+</span>':`<span class="tap ${o.x?'eaten':''}">${o.q?'<i class="qhole">?</i>':apple(o.c||'')}${o.n!=null?`<em>${o.n}</em>`:''}</span>`).join('')}</div>`;
-const why=(pic,lines)=>`<div class="why"><b class="wh">Se her! Slik tenker vi</b>${pic}<ol>${lines.map(l=>`<li>${l}</li>`).join('')}</ol></div>`;
+const why=(pic,lines)=>`<div class="why"><b class="wh">${S.prog==='vn'?'Xem này! Mình nghĩ như sau':'Se her! Slik tenker vi'}</b>${pic}<ol>${lines.map(l=>`<li>${l}</li>`).join('')}</ol></div>`;
 const nl=(lo,hi,mark)=>`<div class="nl">${range(hi-lo+1).map(i=>{const v=lo+i,m=mark(v)||'';return `<span class="${m}">${m.includes('q')?'?':v}</span>`}).join('')}</div>`;
 const frameN=(cells,labels=[])=>`<div class="frame">${range(10).map(i=>`<i>${cells[i]?`<b class="dot ${cells[i]}">${labels[i]??''}</b>`:''}</i>`).join('')}</div>`;
 const grpsN=(a,b,num)=>`<div class="grps">${range(b).map(i=>`<div class="grp ${num?'on':''}">${apples(a)}${num?`<em>${a*(i+1)}</em>`:''}</div>`).join('')}</div>`;
@@ -714,7 +718,7 @@ const vekText=(A,B,op)=>{const [ta,oa]=tO(A),[tb,ob]=tO(B);
     T-tb?`${(T-tb)*10} + ${O-ob} = ${A-B}. Svaret er ${A-B}!`:`Bare ${O-ob} ${ow(O-ob)} er igjen. Svaret er ${A-B}!`]};
 const genVeks=op=>{if(op==='+'){const oa=rnd(1,9),ob=rnd(10-oa,9),ta=rnd(1,7),tb=rnd(1,8-ta);return[ta*10+oa,tb*10+ob]}const ta=rnd(2,9),oa=rnd(0,8),ob=rnd(oa+1,9),tb=rnd(1,ta-1);return[ta*10+oa,tb*10+ob]};
 
-function dVeks(el){let op='+',A=37,B=44,step=0,ph=0,mat=null,P=[],pt=[],rob=null;
+function dVeks(el){const V=S.prog==='vn';let op='+',A=37,B=44,step=0,ph=0,mat=null,P=[],pt=[],rob=null;
   const parts=()=>{const [ta,oa]=tO(A),[tb,ob]=tO(B);return{ta,oa,tb,ob}};
   const apply=()=>{if(!mat||!mat.isConnected)return;const W=mat.clientWidth;if(!W)return;
     const u=clamp(Math.floor(W/26),11,20),p=u+4,H0=34,rowH=10*u+44,TX=12,split=Math.floor(W*.56),OX=split+14;
@@ -734,7 +738,7 @@ function dVeks(el){let op='+',A=37,B=44,step=0,ph=0,mat=null,P=[],pt=[],rob=null
         ten.forEach((ci,k)=>pos[ci]={...col(1,k,OX),o:done?0:1});rest.forEach((ci,j)=>pos[ci]=cube(1,j,OX+u+18));if(done)pos[RN].o=1;
         if(step>=3)rest.forEach((ci,j)=>pos[ci]=cube(1,j))}
       if(step>=3)[...range(ta+tb),...(c?[RN]:[])].forEach((ri,i)=>pos[ri]=rod(1,i));
-      lA.textContent=step<3?`${A}`:'';lB.textContent=step<3?`+ ${B}`:step<4?'Sammen':`= ${A+B}`}
+      lA.textContent=step<3?`${A}`:'';lB.textContent=step<3?`+ ${B}`:step<4?(V?'Gộp lại':'Sammen'):`= ${A+B}`}
     else{const bw=oa<ob,CA=j=>ta+j,CS=k=>ta+oa+k,br=ta-1;
       range(ta).forEach(i=>pos[i]=rod(0,i));range(oa).forEach(j=>pos[CA(j)]=cube(0,j));
       range(10).forEach(k=>pos[CS(k)]={...col(0,k,OX),o:0});
@@ -745,27 +749,27 @@ function dVeks(el){let op='+',A=37,B=44,step=0,ph=0,mat=null,P=[],pt=[],rob=null
         if(fin){pos[br]={...rod(0,0,OX),o:0};ones.forEach((ci,j)=>pos[ci]=cube(0,j))}}
       if(step>=2)ones.slice(ones.length-ob).forEach((ci,j)=>pos[ci]={...cube(1,j),g:1});
       if(step>=3)rods.slice(rods.length-tb).forEach((ri,i)=>pos[ri]={...rod(1,i),g:1});
-      lA.textContent=step<4?`${A}`:`Igjen: ${A-B}`;lB.textContent=`Tar bort ${B}`}
+      lA.textContent=step<4?`${A}`:`${V?'Còn lại':'Igjen'}: ${A-B}`;lB.textContent=`${V?'Bớt đi':'Tar bort'} ${B}`}
     lA.style.top=(H0+4)+'px';lB.style.top=(H0+rowH+4)+'px';mr.style.top=(H0+rowH)+'px';
     mat.querySelectorAll('.pc').forEach((e,i)=>{const q=pos[i]||{x:0,y:0,o:0};e.style.transform=`translate(${q.x}px,${q.y}px)`;e.style.opacity=q.g?.35:q.o;e.classList.toggle('g',!!q.g)})};
   let lA,lB,mr;
-  const text=()=>{const tx=vekText(A,B,op);
-    el.querySelector('#opp').innerHTML=oppHTML(A,B,op,step);
+  const text=()=>{const tx=(V?vekTextV:vekText)(A,B,op);
+    el.querySelector('#opp').innerHTML=(V?oppHTMLV:oppHTML)(A,B,op,step);
     el.querySelector('#vi').textContent=tx[0];el.querySelector('#vs').innerHTML=range(step).map(k=>`<li class="${k+1===step?'cur':''}">${tx[k+1]}</li>`).join('');
-    el.querySelector('#nx').textContent=step>=4?'Ferdig!':'Neste steg';
-    el.querySelector('#sn').textContent=`Steg ${step} av 4`};
-  const go=s=>{pt.forEach(clearTimeout);pt=[];step=s;ph=0;apply();text();say(vekText(A,B,op)[s]);
+    el.querySelector('#nx').textContent=step>=4?(V?'Xong!':'Ferdig!'):(V?'Bước tiếp':'Neste steg');
+    el.querySelector('#sn').textContent=V?`Bước ${step}/4`:`Steg ${step} av 4`};
+  const go=s=>{pt.forEach(clearTimeout);pt=[];step=s;ph=0;apply();text();say((V?vekTextV:vekText)(A,B,op)[s]);
     const {oa,ob}=parts(),mx=op==='+'&&s===2&&oa+ob>=10?1:op!=='+'&&s===1&&oa<ob?2:0;
     for(let k=1;k<=mx;k++){const id=setTimeout(()=>{ph=k;apply();if(k===mx)good()},k*900);pt.push(id);timers.push(id)}
     if(s===4)good();else if(!mx)tick()};
   const build=()=>{stopT();pt=[];step=0;ph=0;const {ta,oa,tb,ob}=parts();P=[];
     if(op==='+'){range(ta+tb+1).forEach(()=>P.push('rod'));range(oa+ob).forEach(()=>P.push('cube'))}
     else{range(ta).forEach(()=>P.push('rod'));range(oa+10).forEach(()=>P.push('cube'))}
-    el.innerHTML=`<p class="ask">Se hva som skjer med kubene. Trykk «Neste steg», eller «Spill av alt».</p>
-    <div class="row"><button type="button" class="nb wide ${op==='+'?'on':''}" data-a="op" data-v="+">Pluss</button><button type="button" class="nb wide ${op!=='+'?'on':''}" data-a="op" data-v="−">Minus</button>${stp('A',A,'Første')}${stp('B',B,'Andre')}</div>
-    <div class="mat"><b class="mh mt">Tiere</b><b class="mh mo">Enere</b><i class="mr"></i><span class="ml" id="lA"></span><span class="ml" id="lB"></span>${P.map(k=>`<i class="pc ${k} nt"></i>`).join('')}</div>
-    <div class="vrow"><div><p class="small" style="margin:0 0 4px;font-weight:800">Oppstilling</p><div id="opp"></div></div><div style="flex:1 1 260px"><p class="small" id="sn" style="margin:0 0 4px;font-weight:800"></p><p class="note" id="vi" style="margin:0 0 4px;text-align:left"></p><ol class="steps vs" id="vs"></ol></div></div>
-    <div class="row"><button type="button" class="btn" data-a="next" id="nx">Neste steg</button><button type="button" class="btn ghost" data-a="play">Spill av alt</button><button type="button" class="btn ghost" data-a="reset">Start på nytt</button><button type="button" class="btn ghost" data-a="new">Nytt regnestykke</button></div>`;
+    el.innerHTML=`<p class="ask">${V?'Xem các khối thay đổi thế nào. Bấm «Bước tiếp», hoặc «Chạy hết».':'Se hva som skjer med kubene. Trykk «Neste steg», eller «Spill av alt».'}</p>
+    <div class="row"><button type="button" class="nb wide ${op==='+'?'on':''}" data-a="op" data-v="+">${V?'Cộng':'Pluss'}</button><button type="button" class="nb wide ${op!=='+'?'on':''}" data-a="op" data-v="−">${V?'Trừ':'Minus'}</button>${stp('A',A,V?'Số thứ nhất':'Første')}${stp('B',B,V?'Số thứ hai':'Andre')}</div>
+    <div class="mat"><b class="mh mt">${V?'Chục':'Tiere'}</b><b class="mh mo">${V?'Đơn vị':'Enere'}</b><i class="mr"></i><span class="ml" id="lA"></span><span class="ml" id="lB"></span>${P.map(k=>`<i class="pc ${k} nt"></i>`).join('')}</div>
+    <div class="vrow"><div><p class="small" style="margin:0 0 4px;font-weight:800">${V?'Đặt tính':'Oppstilling'}</p><div id="opp"></div></div><div style="flex:1 1 260px"><p class="small" id="sn" style="margin:0 0 4px;font-weight:800"></p><p class="note" id="vi" style="margin:0 0 4px;text-align:left"></p><ol class="steps vs" id="vs"></ol></div></div>
+    <div class="row"><button type="button" class="btn" data-a="next" id="nx">${V?'Bước tiếp':'Neste steg'}</button><button type="button" class="btn ghost" data-a="play">${V?'Chạy hết':'Spill av alt'}</button><button type="button" class="btn ghost" data-a="reset">${V?'Làm lại':'Start på nytt'}</button><button type="button" class="btn ghost" data-a="new">${V?'Phép tính khác':'Nytt regnestykke'}</button></div>`;
     mat=el.querySelector('.mat');lA=el.querySelector('#lA');lB=el.querySelector('#lB');mr=el.querySelector('.mr');
     apply();text();requestAnimationFrame(()=>requestAnimationFrame(()=>mat.querySelectorAll('.nt').forEach(x=>x.classList.remove('nt'))));
     if(rob)rob.disconnect();rob=new ResizeObserver(()=>apply());rob.observe(mat)};
@@ -901,6 +905,318 @@ function dMix(el){el.innerHTML=`<p class="ask">Her får du 10 oppgaver fra alle 
   <button type="button" class="btn" data-a="go">Start blandet øving</button>`;
   el.onclick=e=>{if(e.target.closest('[data-a=go]'))quiz()}}
 
+const VW=['không','một','hai','ba','bốn','năm','sáu','bảy','tám','chín','mười'];
+const vn=n=>{if(n<=10)return VW[n];if(n===100)return 'một trăm';const t=Math.floor(n/10),o=n%10,tail=!o?'':o===1&&t>1?' mốt':o===4&&t>1?' tư':o===5?' lăm':' '+VW[o];return (t===1?'mười':VW[t]+' mươi')+tail};
+const uc=s=>s[0].toUpperCase()+s.slice(1);
+const relV=(a,b)=>a>b?'lớn hơn':a<b?'bé hơn':'bằng';
+
+function dCountV(el){let n=5,c=[];
+  const draw=()=>{const k=c.filter(Boolean).length;
+    el.innerHTML=`<p class="ask">Chọn một số. Chạm vào từng quả táo và đếm.</p>
+    <div class="nums">${range(11).map(i=>`<button type="button" class="nb ${i===n?'on':''}" data-a="n" data-v="${i}">${i}</button>`).join('')}</div>
+    <div class="tray">${range(n).map(i=>`<button type="button" class="tap" data-a="t" data-v="${i}" aria-label="Quả táo">${apple()}${c[i]?`<em>${c[i]}</em>`:''}</button>`).join('')}</div>
+    <div class="read"><span class="huge">${k}</span><span>${n===0?'Không có quả táo nào. Ta viết số <b>0</b>, đọc là «không».':k===n?`Có <b>${n}</b> quả táo. Đọc là «${vn(n)}».`:`Con đã đếm được ${k}. Còn ${n-k} quả chưa đếm.`}</span></div>
+    <button type="button" class="btn ghost" data-a="r">Đếm lại</button>`};
+  el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,v=+b.dataset.v;
+    if(a==='n'){n=v;c=[];tick();say(String(n))}
+    if(a==='t'&&!c[v]){const k=c.filter(Boolean).length+1;c[v]=k;if(k===n){good();say(`${n} quả táo`)}else{tick();say(String(k))}}
+    if(a==='r')c=[];
+    draw()};
+  draw()}
+const qCountV=()=>pg([
+ ()=>{const n=rnd(1,10);return{v:`<div class="pile big">${apples(n)}</div>`,p:'Có mấy quả táo?',sp:'Có mấy quả táo?',a:n,c:near(n,1,10),x:why(napp(range(n).map(i=>({n:i+1}))),[`Chỉ vào từng quả và đếm: ${count(n)}.`,`Số cuối cùng là đáp án. Có <b>${n}</b> quả táo.`])}},
+ ()=>{const n=rnd(2,9),o=near(n,1,10);return{v:'',p:`Hình nào có ${n} quả táo?`,sp:`Hình nào có ${n} quả táo?`,a:n,c:o,cl:o.map(k=>`<span class="mini">${apples(k)}</span>`),cls:'pic',x:why(napp(range(n).map(i=>({n:i+1}))),[`${n} quả táo trông như thế này. Đếm: ${count(n)}.`,'Đếm táo trong từng hình và chọn hình có đúng số đó.'])}},
+ ()=>{const after=Math.random()<.6,n=after?rnd(0,9):rnd(1,10),ans=after?n+1:n-1;return{v:nl(0,10,v=>v===n?'on':v===ans?'q':''),p:`Số nào liền ${after?'sau':'trước'} số ${n}?`,sp:`Số nào liền ${after?'sau':'trước'} số ${n}?`,a:ans,c:near(ans,0,10),x:why(nl(0,10,v=>v===n?'on':v===ans?'ok':''),[`Tìm số ${n} trên tia số.`,after?`Số liền sau ở ngay bên phải, thêm 1: <b>${ans}</b>.`:`Số liền trước ở ngay bên trái, bớt 1: <b>${ans}</b>.`])}},
+ ()=>{const n=rnd(3,10),cells=range(10).map(i=>i<n?'r':'');return{v:frameN(cells),p:'Có mấy chấm tròn?',sp:'Có mấy chấm tròn?',a:n,c:near(n,1,10),x:why(frameN(cells,range(n).map(i=>i+1)),n>5?['Hàng trên đầy, có 5 chấm.',`Hàng dưới có ${n-5} chấm.`,`5 + ${n-5} = <b>${n}</b>.`]:[`Đếm các chấm: ${count(n)}.`,`Có <b>${n}</b> chấm.`])}}]);
+
+function dCmpV(el){let a=3,b=5;
+  const rel=()=>a>b?'>':a<b?'<':'=';
+  const draw=()=>{el.innerHTML=`<p class="ask">Thêm hoặc bớt táo. Chú cá sấu tham ăn luôn há miệng về phía nhiều táo hơn.</p>
+    <div class="cmp"><div class="plate">${stp('a',a,'Bên trái')}<div class="pile">${apples(a)}</div><span class="huge">${a}</span></div>
+    <button type="button" class="crocb" data-a="s" aria-label="Đọc to">${croc(rel())}<span class="sign">${rel()}</span></button>
+    <div class="plate">${stp('b',b,'Bên phải')}<div class="pile">${apples(b,'g')}</div><span class="huge">${b}</span></div></div>
+    <p class="say"><b>${a} ${rel()} ${b}</b> ${vn(a)} ${relV(a,b)} ${vn(b)}</p>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const k=t.dataset.a,d=+t.dataset.d;
+    if(k==='a')a=clamp(a+d,0,10);if(k==='b')b=clamp(b+d,0,10);
+    tick();say(`${a} ${relV(a,b)} ${b}`);draw()};
+  draw()}
+const crocXV=(a,b,r)=>why(`<div class="row"><span class="huge">${a}</span>${croc(r)}<span class="huge">${b}</span></div><span class="sign">${a} ${r} ${b}</span>`,r==='='?[`${a} và ${b} bằng nhau.`,'Khi bằng nhau ta dùng dấu <b>=</b>.']:[`${Math.max(a,b)} lớn hơn ${Math.min(a,b)}.`,'Miệng cá sấu há về phía số lớn, đầu nhọn chỉ vào số bé.',`Ta viết <b>${a} ${r} ${b}</b>: ${vn(a)} ${relV(a,b)} ${vn(b)}.`]);
+const qCmpV=()=>pg([
+ ()=>{const a=rnd(0,10),b=Math.random()<.2?a:rnd(0,10),r=a>b?'>':a<b?'<':'=';
+  return{v:`<div class="cmp"><div class="plate"><div class="pile">${apples(a)}</div><span class="huge">${a}</span></div><span class="sign">?</span><div class="plate"><div class="pile">${apples(b,'g')}</div><span class="huge">${b}</span></div></div>`,p:`${a} ? ${b}`,sp:'Chọn dấu đúng',a:r,c:['>','<','='],x:crocXV(a,b,r)}},
+ ()=>{const a=rnd(0,10);let b=rnd(0,10);if(a===b)b=(b+3)%11;const r=a>b?'>':'<';
+  return{v:`<div class="row"><span class="huge">${a}</span><span class="sign">?</span><span class="huge">${b}</span></div>`,p:`${a} ? ${b}`,sp:'Chọn dấu đúng',a:r,c:['>','<','='],x:crocXV(a,b,r)}},
+ ()=>{const big=Math.random()<.5,ns=shuf(range(11)).slice(0,3),ans=big?Math.max(...ns):Math.min(...ns);
+  return{v:`<div class="row">${ns.map(n=>`<div class="plate"><div class="pile">${apples(n)}</div></div>`).join('')}</div>`,p:`Số nào ${big?'lớn nhất':'bé nhất'}?`,sp:`Số nào ${big?'lớn nhất':'bé nhất'}?`,a:ans,c:shuf([...ns]),x:why(nl(0,10,v=>v===ans?'ok':ns.includes(v)?'on':''),['Tìm các số trên tia số.',big?'Số lớn nhất nằm xa nhất về bên phải.':'Số bé nhất nằm xa nhất về bên trái.',`Đáp án là <b>${ans}</b>.`])}}]);
+
+function dAddV(el){let a=3,b=2,step=-1;
+  const draw=()=>{const done=step>=b;
+    el.innerHTML=`<p class="ask">Chọn số táo đỏ và táo xanh. Bấm «Đếm tiếp».</p>
+    <div class="row">${stp('a',a,'Táo đỏ')}${stp('b',b,'Táo xanh')}</div>
+    <div class="tray wide">${range(a).map(i=>`<span class="tap">${apple()}${i===a-1&&step>=0?`<em>${a}</em>`:''}</span>`).join('')}<span class="plus">+</span>${range(b).map(i=>`<span class="tap">${apple('g')}${i<=step?`<em>${a+i+1}</em>`:''}</span>`).join('')}</div>
+    <div class="eq">${a} + ${b} = <b>${done?a+b:'?'}</b></div>
+    <p class="note">${step<0?`Nhớ số ${a} trong đầu, rồi đếm tiếp trên các quả táo xanh.`:done?`Từ ${a} ta đếm tiếp: ${range(b).map(i=>a+i+1).join(', ')||a}. Vậy ${a} + ${b} = ${a+b}.`:'Đang đếm tiếp …'}</p>
+    <div class="row"><button type="button" class="btn" data-a="go">Đếm tiếp</button><button type="button" class="btn ghost" data-a="r">Làm lại</button></div>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const k=t.dataset.a,d=+t.dataset.d;stopT();
+    if(k==='a'){a=clamp(a+d,0,10);b=Math.min(b,10-a);step=-1}
+    if(k==='b'){b=clamp(b+d,0,10-a);step=-1}
+    if(k==='r')step=-1;
+    if(k==='go'){step=-1;say(String(a));draw();if(!b){step=0;good();draw();return}
+      const id=setInterval(()=>{step++;if(step>=b-1){clearInterval(id);step=b;good();say(`${a} cộng ${b} bằng ${a+b}`)}else{tick();say(String(a+step+1))}draw()},800);timers.push(id);return}
+    tick();draw()};
+  draw()}
+const addXV=(a,b)=>why(napp([...range(a).map(i=>({n:i+1})),'+',...range(b).map(i=>({c:'g',n:a+i+1}))]),[`Nhớ ${a} trong đầu.`,`Đếm tiếp trên táo xanh: ${range(b).map(i=>a+i+1).join(', ')||'không có'}.`,`${a} + ${b} = <b>${a+b}</b>.`]);
+const qAddV=()=>pg([
+ ()=>{const a=rnd(1,8),b=rnd(1,10-a);return{v:`<div class="tray wide">${apples(a)}<span class="plus">+</span>${apples(b,'g')}</div>`,p:`${a} + ${b} = ?`,sp:`${a} cộng ${b} bằng mấy?`,a:a+b,c:near(a+b,1,10),x:addXV(a,b)}},
+ ()=>{const a=rnd(1,7),b=rnd(1,10-a);return{t:`Linh có ${a} quả táo. Mẹ cho Linh thêm ${b} quả.`,v:`<div class="tray wide">${apples(a)}<span class="plus">+</span>${apples(b,'g')}</div>`,p:'Linh có tất cả mấy quả táo?',sp:`Linh có ${a} quả táo. Mẹ cho Linh thêm ${b} quả. Linh có tất cả mấy quả táo?`,a:a+b,c:near(a+b,1,10),x:addXV(a,b)}},
+ ()=>{const a=rnd(1,7),c=rnd(a+1,10),b=c-a;return{v:`<div class="tray wide">${apples(a)}<span class="plus">+</span><span class="huge">?</span></div>`,p:`${a} + ? = ${c}`,sp:`${a} cộng mấy bằng ${c}?`,a:b,c:near(b,1,9),x:why(napp([...range(a).map(i=>({n:i+1})),'+',...range(b).map(i=>({c:'g',n:a+i+1}))]),[`Bắt đầu từ ${a}, đếm tiếp đến ${c}: ${range(b).map(i=>a+i+1).join(', ')}.`,`Con đã đếm thêm ${b} số.`,`${a} + <b>${b}</b> = ${c}.`])}}]);
+
+function dSubV(el){let a=7,ate=new Set();
+  const draw=()=>{const r=a-ate.size;
+    el.innerHTML=`<p class="ask">Chạm vào một quả táo để ăn nó. Chạm lần nữa để đặt lại.</p>
+    ${stp('a',a,'Số táo')}
+    <div class="tray">${range(a).map(i=>`<button type="button" class="tap ${ate.has(i)?'eaten':''}" data-a="t" data-v="${i}" aria-label="Quả táo">${apple()}</button>`).join('')}</div>
+    <div class="eq">${a} − ${ate.size} = <b>${r}</b></div>
+    <p class="note">Có ${a} quả táo, ăn mất ${ate.size} quả. Còn lại ${r} quả.</p>
+    <button type="button" class="btn ghost" data-a="r">Làm lại</button>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const k=t.dataset.a;
+    if(k==='a'){a=clamp(a+ +t.dataset.d,1,10);ate=new Set()}
+    if(k==='t'){const v=+t.dataset.v;ate.has(v)?ate.delete(v):ate.add(v)}
+    if(k==='r')ate=new Set();
+    tick();say(`${a} trừ ${ate.size} bằng ${a-ate.size}`);draw()};
+  draw()}
+const subXV=(a,b)=>why(napp(range(a).map(i=>i>=a-b?{x:1}:{n:i+1})),[`Có ${a} quả táo. Bớt ${b} quả, các quả bị gạch đi.`,`Đếm số quả còn lại: ${count(a-b)||'không còn quả nào'}.`,`${a} − ${b} = <b>${a-b}</b>.`]);
+const qSubV=()=>pg([
+ ()=>{const a=rnd(2,10),b=rnd(1,a);return{v:`<div class="tray">${range(a).map(i=>`<span class="tap ${i>=a-b?'eaten':''}">${apple()}</span>`).join('')}</div>`,p:`${a} − ${b} = ?`,sp:`${a} trừ ${b} bằng mấy?`,a:a-b,c:near(a-b,0,10),x:subXV(a,b)}},
+ ()=>{const a=rnd(3,10),b=rnd(1,a-1);return{t:`Trên bàn có ${a} quả táo. Linh ăn ${b} quả.`,v:`<div class="tray">${apples(a)}</div>`,p:'Còn lại mấy quả táo?',sp:`Trên bàn có ${a} quả táo. Linh ăn ${b} quả. Còn lại mấy quả táo?`,a:a-b,c:near(a-b,0,10),x:subXV(a,b)}},
+ ()=>{const a=rnd(4,10),b=rnd(1,3);return{v:nl(0,10,v=>v===a?'on':''),p:`${a} − ${b} = ?`,sp:`${a} trừ ${b} bằng mấy?`,a:a-b,c:near(a-b,0,10),x:why(nl(0,10,v=>v===a?'on':v===a-b?'ok':v<a&&v>a-b?'hop':''),[`Bắt đầu ở số ${a}.`,`Lùi ${b} bước sang trái: ${range(b).map(i=>a-i-1).join(', ')}.`,`Con dừng ở <b>${a-b}</b>.`])}},
+ ()=>{const c=rnd(3,10),a=rnd(1,c-1),b=c-a;return{t:`${a} + ${b} = ${c}`,v:`<div class="tray wide">${apples(a)}<span class="plus">+</span>${apples(b,'g')}</div>`,p:`${c} − ${b} = ?`,sp:`${a} cộng ${b} bằng ${c}. Vậy ${c} trừ ${b} bằng mấy?`,a:a,c:near(a,0,10),x:why(napp([...range(a).map(i=>({n:i+1})),'+',...range(b).map(()=>({c:'g',x:1}))]),[`${a} + ${b} = ${c}.`,`Bớt ${b} quả táo xanh thì còn ${a} quả táo đỏ.`,`${c} − ${b} = <b>${a}</b>.`])}}]);
+
+const SH={vuong:['hình vuông','<rect x="9" y="9" width="42" height="42" rx="2"/>',4],tron:['hình tròn','<circle cx="30" cy="30" r="23"/>',0],tamgiac:['hình tam giác','<path d="M30 7L55 51H5Z"/>',3],chunhat:['hình chữ nhật','<rect x="2" y="16" width="56" height="28" rx="2"/>',4]};
+const SHK=Object.keys(SH),SHC=['#e5392b','#1f7fd1','#2fa865','#f0a800','#8b5cf6'];
+const SHD={vuong:'có 4 cạnh dài bằng nhau.',tron:'tròn đều, không có cạnh và không có góc.',tamgiac:'có 3 cạnh và 3 đỉnh.',chunhat:'có 4 cạnh: 2 cạnh dài và 2 cạnh ngắn.'};
+const shape=(k,col,sz=60)=>`<svg class="shp" viewBox="0 0 60 60" width="${sz}" height="${sz}" aria-hidden="true"><g fill="${col}">${SH[k][1]}</g></svg>`;
+const scn=()=>shuf(range(10).map(i=>({s:SHK[i%4],c:pick(SHC)})));
+const scnR=()=>range(rnd(6,10)).map(()=>({s:pick(SHK),c:pick(SHC)}));
+const scnRow=(sc,sel,sz)=>{let k=0;return sc.map(o=>{const on=o.s===sel;if(on)k++;return `<span class="tap ${on?'':'dim'}">${shape(o.s,o.c,sz)}${on?`<em>${k}</em>`:''}</span>`}).join('')};
+function dShapeV(el){let sel='tron',sc=scn();
+  const draw=()=>{const k=sc.filter(o=>o.s===sel).length;
+    el.innerHTML=`<p class="ask">Chạm vào một hình để nghe tên. Các hình cùng loại sẽ sáng lên và được đếm.</p>
+    <div class="row">${SHK.map((s,i)=>`<button type="button" class="mbtn shb ${s===sel?'on':''}" data-a="s" data-v="${s}" aria-label="${SH[s][0]}">${shape(s,SHC[i],70)}</button>`).join('')}</div>
+    <p class="say"><b>${uc(SH[sel][0])}</b> ${SHD[sel]}</p>
+    <div class="tray wide">${scnRow(sc,sel,50)}</div>
+    <p class="note">Có <b>${k}</b> ${SH[sel][0]}.</p>
+    <button type="button" class="btn ghost" data-a="new">Đổi hình khác</button>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;
+    if(t.dataset.a==='s'){sel=t.dataset.v;say(`${SH[sel][0]}, ${SHD[sel]}`)}else{sc=scn();tick()}
+    draw()};
+  draw()}
+const qShapeV=()=>pg([
+ ()=>{const k=pick(SHK),o=shuf([k,...shuf(SHK.filter(x=>x!==k)).slice(0,2)]);return{v:'',p:`Hình nào là ${SH[k][0]}?`,sp:`Hình nào là ${SH[k][0]}?`,a:SH[k][0],c:o.map(x=>SH[x][0]),cl:o.map(x=>shape(x,pick(SHC),70)),cls:'pic',x:why(shape(k,'#1f7fd1',90),[`${uc(SH[k][0])} ${SHD[k]}`,'Con hãy tìm hình giống như thế này.'])}},
+ ()=>{const sc=scnR(),k=pick(SHK),n=sc.filter(o=>o.s===k).length;return{v:`<div class="tray wide">${sc.map(o=>`<span class="tap">${shape(o.s,o.c,44)}</span>`).join('')}</div>`,p:`Có mấy ${SH[k][0]}?`,sp:`Có mấy ${SH[k][0]}?`,a:n,c:near(n,0,10),x:why(`<div class="tray wide">${scnRow(sc,k,44)}</div>`,[`Chỉ nhìn các ${SH[k][0]}, bỏ qua các hình khác.`,`Đếm: ${count(n)||'không có hình nào'}.`,`Có <b>${n}</b> ${SH[k][0]}.`])}},
+ ()=>{const k=pick(['vuong','tamgiac','chunhat']),n=SH[k][2];return{v:shape(k,pick(SHC),110),p:'Hình này có mấy cạnh?',sp:'Hình này có mấy cạnh?',a:n,c:[3,4,5],x:why(shape(k,'#1f7fd1',110),[`Đây là ${SH[k][0]}.`,`Chỉ theo từng cạnh và đếm: ${count(n)}.`,`${uc(SH[k][0])} có <b>${n}</b> cạnh.`])}}]);
+
+const pvV=n=>{const [t,o]=tO(n);return `<div class="pv"><b>Chục</b><b>Đơn vị</b><span class="tt">${t}</span><span class="oo">${o}</span></div>`};
+function dPlaceV(el){let n=47,msg='';
+  const draw=()=>{const [t,o]=tO(n);
+    el.innerHTML=`<p class="ask">Mỗi thanh xanh là 1 chục. Mỗi khối đỏ là 1 đơn vị. Bấm các nút và xem điều gì xảy ra.</p>
+    <div class="row"><button type="button" class="btn ghost" data-a="d" data-v="-10">− 10</button><button type="button" class="btn ghost" data-a="d" data-v="-1">− 1</button><button type="button" class="btn" data-a="d" data-v="1">+ 1</button><button type="button" class="btn" data-a="d" data-v="10">+ 10</button></div>
+    ${base(n)}
+    <div class="row" style="gap:24px">${pvV(n)}<div><div class="huge">${n}</div><p class="say">«${vn(n)}»</p></div></div>
+    <p class="note">${msg||`Số ${n} gồm ${t} chục và ${o} đơn vị. ${n} = ${t*10} + ${o}.`}</p>`};
+  el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const d=+b.dataset.v,m=clamp(n+d,0,99);msg='';
+    if(d===1&&m%10===0&&m!==n)msg=`10 đơn vị gộp thành 1 chục! Bây giờ có ${m/10} chục.`;
+    if(d===-1&&n%10===0&&m!==n)msg='Đổi 1 chục thành 10 đơn vị rồi bớt 1. Còn 9 đơn vị.';
+    n=m;if(msg)good();else tick();say(String(n));draw()};
+  draw()}
+const placeXV=n=>{const [t,o]=tO(n);return why(`<div class="row">${base(n)}${pvV(n)}</div>`,[`Đếm các thanh chục: ${range(t).map(i=>(i+1)*10).join(', ')||'không có'}. Có ${t} chục.`,`Đếm các khối đơn vị: có ${o} đơn vị.`,`${t} chục và ${o} đơn vị là số <b>${n}</b>.`])};
+const qPlaceV=()=>pg([
+ ()=>{const n=rnd(11,99);return{v:base(n),p:'Đây là số nào?',sp:'Đây là số nào?',a:n,c:uniq3(n,[rev(n),n+10,n-10,n+1],10,99),x:placeXV(n)}},
+ ()=>{const n=rnd(11,99),[t,o]=tO(n),tens=Math.random()<.5,ans=tens?t:o;return{v:`<span class="huge">${n}</span>`,p:`Số ${n} có mấy ${tens?'chục':'đơn vị'}?`,sp:`Số ${n} có mấy ${tens?'chục':'đơn vị'}?`,a:ans,c:uniq3(ans,[tens?o:t,ans+1,ans-1],0,9),x:why(`<div class="row">${base(n)}${pvV(n)}</div>`,[`Trong số ${n}, chữ số ${t} ở hàng chục, chữ số ${o} ở hàng đơn vị.`,`Vậy ${n} có <b>${ans}</b> ${tens?'chục':'đơn vị'}.`])}},
+ ()=>{const n=rnd(12,98),o=uniq3(n,[rev(n),n+10,n-10,n+1],10,99);return{v:'',p:`Hình nào là số ${n}?`,sp:`Hình nào là số ${n}?`,a:n,c:o,cl:o.map(k=>base(k,'sm')),cls:'pic',x:placeXV(n)}},
+ ()=>{const t=rnd(1,9),o=rnd(0,9),n=t*10+o;return{v:'',p:`${t} chục và ${o} đơn vị = ?`,sp:`${t} chục và ${o} đơn vị là số nào?`,a:n,c:uniq3(n,[rev(n),t+o,n+10,n-1],0,99),x:placeXV(n)}},
+ ()=>{const a=rnd(10,99);let b=rnd(10,99);if(a===b)b=a<99?a+1:a-1;const r=a>b?'>':'<',[ta,oa]=tO(a),[tb,ob]=tO(b);return{v:`<div class="row"><span class="huge">${a}</span><span class="sign">?</span><span class="huge">${b}</span></div>`,p:`${a} ? ${b}`,sp:'Chọn dấu đúng',a:r,c:['>','<','='],x:why(`<div class="row">${base(a,'md')}${croc(r)}${base(b,'md')}</div>`,ta!==tb?[`So sánh hàng chục trước: ${ta} chục và ${tb} chục.`,'Số nào nhiều chục hơn thì lớn hơn.',`<b>${a} ${r} ${b}</b>.`]:[`Hàng chục bằng nhau (${ta} chục).`,`So sánh hàng đơn vị: ${oa} và ${ob}.`,`<b>${a} ${r} ${b}</b>.`])}}]);
+
+const toStepsV=(a,b,op)=>{const [ta,oa]=tO(a),[tb,ob]=tO(b),pl=op==='+',or=pl?oa+ob:oa-ob,tr=pl?ta+tb:ta-tb,w=pl?'cộng':'trừ';return[`Đặt tính: viết ${b} dưới ${a}, đơn vị thẳng cột đơn vị, chục thẳng cột chục.`,`Tính từ phải sang trái. Đơn vị: ${oa} ${w} ${ob} bằng ${or}, viết <span class="oo">${or}</span>.`,tr?`Chục: ${ta} ${w} ${tb} bằng ${tr}, viết <span class="tt">${tr}</span>.`:`Chục: ${ta} ${w} ${tb} bằng 0, không cần viết.`,`Vậy ${a} ${pl?'+':'−'} ${b} = <b>${pl?a+b:a-b}</b>.`]};
+function dTOV(el){let op='+',ab=[34,25],show=0;
+  const draw=()=>{const [a,b]=ab,res=op==='+'?a+b:a-b,st=toStepsV(a,b,op);
+    el.innerHTML=`<p class="ask">Đặt tính rồi tính: tính hàng đơn vị trước, rồi đến hàng chục. Bấm «Xem từng bước».</p>
+    <div class="row"><button type="button" class="nb wide ${op==='+'?'on':''}" data-a="op" data-v="+">Cộng</button><button type="button" class="nb wide ${op==='−'?'on':''}" data-a="op" data-v="−">Trừ</button></div>
+    <div class="vrow">${toPic(a,b,op,show>0)}${oppHTML(a,b,op,show>=3?3:show>=2?2:0)}</div>
+    <div class="eq">${a} ${op} ${b} = <b>${show>=4?res:'?'}</b></div>
+    <ol class="steps">${st.slice(0,show).map(l=>`<li>${l}</li>`).join('')}</ol>
+    <div class="row"><button type="button" class="btn" data-a="go">${show>=4?'Xong!':'Xem từng bước'}</button><button type="button" class="btn ghost" data-a="new">Phép tính khác</button></div>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const k=t.dataset.a;
+    if(k==='op'){op=t.dataset.v;ab=genTO(op==='+'?'+':'-');show=0}
+    if(k==='new'){ab=genTO(op==='+'?'+':'-');show=0}
+    if(k==='go'&&show<4){show++;const [a,b]=ab;if(show===4){good();say(`${a} ${op==='+'?'cộng':'trừ'} ${b} bằng ${op==='+'?a+b:a-b}`)}else tick()}
+    if(k!=='go')tick();draw()};
+  draw()}
+const qTOV=()=>pg([
+ ()=>{const [a,b]=genTO('+');return{v:`<div class="row">${base(a,'sm')}<span class="plus">+</span>${base(b,'sm')}</div>`,p:`${a} + ${b} = ?`,sp:`${a} cộng ${b} bằng mấy?`,a:a+b,c:uniq3(a+b,[a+b+10,a+b-10,a+b+1],0,99),x:why(`<div class="vrow">${toPic(a,b,'+')}${oppHTML(a,b,'+',3)}</div>`,toStepsV(a,b,'+').slice(1))}},
+ ()=>{const [a,b]=genTO('-');return{v:base(a,'sm'),p:`${a} − ${b} = ?`,sp:`${a} trừ ${b} bằng mấy?`,a:a-b,c:uniq3(a-b,[a-b+10,a-b-10,a-b+1],0,99),x:why(`<div class="vrow">${toPic(a,b,'−')}${oppHTML(a,b,'−',3)}</div>`,toStepsV(a,b,'−').slice(1))}},
+ ()=>{const plus=Math.random()<.6,ta=plus?rnd(1,8):rnd(3,9),tb=plus?rnd(1,9-ta):rnd(1,ta-1),a=ta*10,b=tb*10,r=plus?a+b:a-b,op=plus?'+':'−';return{v:toPic(a,b,op,false),p:`${a} ${op} ${b} = ?`,sp:`${a} ${plus?'cộng':'trừ'} ${b} bằng mấy?`,a:r,c:uniq3(r,[r+10,r-10,plus?ta+tb:ta-tb],0,100),x:why(toPic(a,b,op),[`${a} là ${ta} chục, ${b} là ${tb} chục.`,`${ta} chục ${plus?'cộng':'trừ'} ${tb} chục bằng ${r/10} chục.`,`${a} ${op} ${b} = <b>${r}</b>.`])}},
+ ()=>{const [a,b]=genTO('+');return{t:`Linh có ${a} viên bi. Anh cho Linh thêm ${b} viên.`,v:`<div class="row">${base(a,'sm')}<span class="plus">+</span>${base(b,'sm')}</div>`,p:'Linh có tất cả bao nhiêu viên bi?',sp:`Linh có ${a} viên bi. Anh cho Linh thêm ${b} viên. Linh có tất cả bao nhiêu viên bi?`,a:a+b,c:uniq3(a+b,[a+b+10,a+b-10,a+b+1],0,99),x:why(`<div class="vrow">${toPic(a,b,'+')}${oppHTML(a,b,'+',3)}</div>`,[`Muốn biết tất cả, ta làm phép cộng ${a} + ${b}.`,...toStepsV(a,b,'+').slice(1)])}}]);
+
+function dTenV(el){let a=8,b=5,mv=false;
+  const draw=()=>{const k=10-a,r=b-k;
+    el.innerHTML=`<p class="ask">Chấm đỏ là số thứ nhất, chấm xanh là số thứ hai. Bấm «Gộp cho đủ 10».</p>
+    <div class="row">${stp('a',a,'Chấm đỏ')}${stp('b',b,'Chấm xanh')}</div>
+    <div class="frames">${tenCells(a,b,mv)}</div>
+    <div class="eq">${mv?`${a} + ${b} = ${a} + ${k} + ${r} = 10 + ${r} = <b>${a+b}</b>`:`${a} + ${b} = <b>?</b>`}</div>
+    <p class="note">${mv?`${a} cần thêm ${k} để được 10. Tách ${b} thành ${k} và ${r}.`:`Khung thứ nhất còn ${k} ô trống. Cần mấy chấm xanh để lấp đầy?`}</p>
+    <div class="row"><button type="button" class="btn" data-a="go">Gộp cho đủ 10</button><button type="button" class="btn ghost" data-a="r">Làm lại</button></div>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const k=t.dataset.a,d=+t.dataset.d;
+    if(k==='a'){a=clamp(a+d,6,9);b=Math.max(b,11-a);mv=false}
+    if(k==='b'){b=clamp(b+d,11-a,9);mv=false}
+    if(k==='r')mv=false;
+    if(k==='go'){mv=true;good();say(`${a} cộng ${b} bằng 10 cộng ${b-10+a}, bằng ${a+b}`)}else tick();
+    draw()};
+  draw()}
+const qTenV=()=>pg([
+ ()=>{const a=rnd(6,9),b=rnd(11-a,9),k=10-a;return{v:`<div class="frames">${tenCells(a,b,false)}</div>`,p:`${a} + ${b} = ?`,sp:`${a} cộng ${b} bằng mấy?`,a:a+b,c:near(a+b,10,18),x:why(`<div class="frames">${tenCells(a,b,true)}</div>`,[`${a} cần thêm ${k} để được 10. Tách ${b} thành ${k} và ${b-k}.`,`${a} + ${k} = 10.`,`10 + ${b-k} = <b>${a+b}</b>.`])}},
+ ()=>{const a=rnd(1,9),k=10-a;return{v:frameN(range(10).map(i=>i<a?'r':'')),p:`${a} + ? = 10`,sp:`${a} cộng mấy bằng 10?`,a:k,c:near(k,1,9),x:why(frameN(range(10).map(i=>i<a?'r':'b'),range(10).map(i=>i<a?'':i-a+1)),[`Có ${k} ô trống. Ta tô xanh các ô đó.`,`${a} và ${k} cộng lại được 10.`,`${a} + <b>${k}</b> = 10.`])}},
+ ()=>{const k=rnd(1,9),pic=`<div class="frames">${frameN(range(10).map(()=>'r'))}${frameN(range(10).map(i=>i<k?'b':''))}</div>`;return{v:pic,p:`10 + ${k} = ?`,sp:`10 cộng ${k} bằng mấy?`,a:10+k,c:near(10+k,10,19),x:why(pic,['Một khung đầy là 1 chục.',`Thêm ${k} đơn vị.`,`10 + ${k} = <b>${10+k}</b>: 1 chục và ${k} đơn vị.`])}},
+ ()=>{const a=rnd(6,9),b=rnd(11-a,9);return{t:`Linh có ${a} cái kẹo. Bạn cho Linh thêm ${b} cái.`,v:`<div class="frames">${tenCells(a,b,false)}</div>`,p:'Linh có tất cả mấy cái kẹo?',sp:`Linh có ${a} cái kẹo. Bạn cho Linh thêm ${b} cái. Linh có tất cả mấy cái kẹo?`,a:a+b,c:near(a+b,10,18),x:why(`<div class="frames">${tenCells(a,b,true)}</div>`,[`Ta làm phép cộng ${a} + ${b}.`,`Tách ${b} thành ${10-a} và ${b-10+a}: ${a} + ${10-a} = 10.`,`10 + ${b-10+a} = <b>${a+b}</b>.`])}}]);
+
+const mStepsV=(a,b)=>{const k=a-10,r=b-k;return[`Tách ${b} thành ${k} và ${r}. Bớt ${k} trước: ${a} − ${k} = 10.`,`Bớt tiếp ${r}: 10 − ${r} = ${10-r}.`,`${a} − ${b} = <b>${a-b}</b>.`]};
+function dMinus10V(el){let a=13,b=5,st=0;
+  const draw=()=>{const k=a-10,r=b-k;
+    el.innerHTML=`<p class="ask">Chấm đỏ là số ban đầu. Bấm «Xem từng bước» để bớt đi ${b}.</p>
+    <div class="row">${stp('a',a,'Số ban đầu')}${stp('b',b,'Bớt đi')}</div>
+    ${mFr(a,b,st)}
+    <div class="eq">${st===0?`${a} − ${b} = <b>?</b>`:st===1?`${a} − ${k} = 10`:`${a} − ${k} − ${r} = <b>${a-b}</b>`}</div>
+    <ol class="steps">${mStepsV(a,b).slice(0,st===2?3:st).map(l=>`<li>${l}</li>`).join('')}</ol>
+    <div class="row"><button type="button" class="btn" data-a="go">${st>=2?'Xong!':'Xem từng bước'}</button><button type="button" class="btn ghost" data-a="new">Phép tính khác</button></div>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const k=t.dataset.a,d=+t.dataset.d;
+    if(k==='a'){a=clamp(a+d,11,18);b=clamp(b,a-9,9);st=0}
+    if(k==='b'){b=clamp(b+d,a-9,9);st=0}
+    if(k==='new'){[a,b]=genM10();st=0}
+    if(k==='go'&&st<2){st++;if(st===1){tick();say(`${a} trừ ${a-10} bằng 10`)}else{good();say(`${a} trừ ${b} bằng ${a-b}`)}}else tick();
+    draw()};
+  draw()}
+const qMinus10V=()=>pg([
+ ()=>{const [a,b]=genM10(),r=a-b;return{v:mFr(a,b,0),p:`${a} − ${b} = ?`,sp:`${a} trừ ${b} bằng mấy?`,a:r,c:uniq3(r,[r+1,r-1,r+2],1,10),x:why(mFr(a,b,2),mStepsV(a,b))}},
+ ()=>{const [a,b]=genM10(),r=a-b;return{t:`Trong lọ có ${a} cái kẹo. Linh ăn ${b} cái.`,v:mFr(a,b,0),p:'Trong lọ còn lại mấy cái kẹo?',sp:`Trong lọ có ${a} cái kẹo. Linh ăn ${b} cái. Trong lọ còn lại mấy cái kẹo?`,a:r,c:uniq3(r,[r+1,r-1,r+2],1,10),x:why(mFr(a,b,2),mStepsV(a,b))}},
+ ()=>{const a=rnd(11,19),k=a-10;return{v:`<div class="frames">${frameN(range(10).map(()=>'r'))}${frameN(range(10).map(i=>i<k?'r':''))}</div>`,p:`${a} − ? = 10`,sp:`${a} trừ mấy bằng 10?`,a:k,c:uniq3(k,[k+1,10,k-1],1,10),x:why(`<div class="frames">${frameN(range(10).map(()=>'r'))}${frameN(range(10).map(i=>i<k?'r x':''))}</div>`,[`${a} gồm 1 chục và ${k} đơn vị.`,`Bớt ${k} đơn vị thì còn đúng 1 chục.`,`${a} − <b>${k}</b> = 10.`])}},
+ ()=>{const [a,b]=genM10(),r=a-b;return{v:'',t:`${b} + ${r} = ${a}`,p:`${a} − ${b} = ?`,sp:`${b} cộng ${r} bằng ${a}. Vậy ${a} trừ ${b} bằng mấy?`,a:r,c:uniq3(r,[r+1,r-1,b],1,18),x:why(mFr(a,b,2),['Phép trừ là phép tính ngược của phép cộng.',`Vì ${b} + ${r} = ${a}, nên ${a} − ${b} = <b>${r}</b>.`])}}]);
+
+const vekTextV=(A,B,op)=>{const [ta,oa]=tO(A),[tb,ob]=tO(B);
+  if(op==='+'){const o=oa+ob,c=o>=10,T=ta+tb+(c?1:0),r=o%10;return[
+    `Tính ${A} + ${B}. Thanh xanh là chục, khối đỏ là đơn vị.`,
+    `Cộng đơn vị trước: ${oa} + ${ob} = ${o}.`,
+    c?`${o} đơn vị: 10 đơn vị gộp thành 1 chục mới. Viết ${r}, nhớ 1.`:`${o} đơn vị, chưa đủ 10. Viết ${o}, không có nhớ.`,
+    `Cộng chục: ${ta} + ${tb} = ${ta+tb}${c?`, thêm 1 (nhớ) bằng ${T}`:''}. Viết ${T}.`,
+    `Vậy ${A} + ${B} = ${A+B}.`]}
+  const bw=oa<ob,O=bw?oa+10:oa,R=ta-tb-(bw?1:0);return[
+    `Tính ${A} − ${B}. Cần bớt ${tb} chục và ${ob} đơn vị.`,
+    bw?`${oa} không trừ được ${ob}. Đổi 1 chục thành 10 đơn vị: ta lấy ${O} trừ ${ob}.`:`${oa} trừ được ${ob}, không cần đổi.`,
+    `Trừ đơn vị: ${O} − ${ob} = ${O-ob}. Viết ${O-ob}${bw?', nhớ 1':''}.`,
+    `Trừ chục: ${bw?`${tb} thêm 1 (nhớ) bằng ${tb+1}. ${ta} − ${tb+1}`:`${ta} − ${tb}`} = ${R}.${R?` Viết ${R}.`:' Không còn chục nào.'}`,
+    `Vậy ${A} − ${B} = ${A-B}.`]};
+const oppHTMLV=(A,B,op,step)=>{if(op==='+')return oppHTML(A,B,op,step);const [ta,oa]=tO(A),[tb,ob]=tO(B),bw=oa<ob,O=bw?oa+10:oa,R=ta-tb-(bw?1:0);
+  const rows=[['',ta,oa],['',step>=2&&bw?'<span class="c">+1</span>':'',''],['−',tb,ob],'line',['',step>=3&&R?R:'',step>=2?O-ob:'']];
+  return `<div class="opp">${rows.map(r=>r==='line'?'<i class="ln"></i>':r.map(c=>`<span>${c}</span>`).join('')).join('')}</div>`};
+const vekXV=(a,b,op)=>{const plus=op==='+',res=plus?a+b:a-b,[ta,oa]=tO(a);
+  const pic=plus?`<div class="row">${base(a,'sm')}<span class="plus">+</span>${base(b,'sm')}${arrow}${base(res,'sm')}</div>`:`<div class="row">${base(a,'sm')}${arrow}${baseTO(ta-1,oa+10,'sm')}${arrow}${base(res,'sm')}</div>`;
+  return why(`${pic}${oppHTMLV(a,b,op,4)}`,vekTextV(a,b,op).slice(1))};
+const qVeksV=()=>pg([
+ ()=>{const [a,b]=genVeks('+'),r=a+b;return{v:`<div class="row">${base(a,'sm')}<span class="plus">+</span>${base(b,'sm')}</div>`,p:`${a} + ${b} = ?`,sp:`${a} cộng ${b} bằng mấy?`,a:r,c:uniq3(r,[r-10,r+10,r+1],0,99),x:vekXV(a,b,'+')}},
+ ()=>{const [a,b]=genVeks('-'),r=a-b,[ta,oa]=tO(a),[tb,ob]=tO(b);return{v:base(a,'sm'),p:`${a} − ${b} = ?`,sp:`${a} trừ ${b} bằng mấy?`,a:r,c:uniq3(r,[(ta-tb)*10+(ob-oa),r+10,r-10,r+1],0,99),x:vekXV(a,b,'−')}},
+ ()=>{const [a,b]=genVeks('+'),[ta,oa]=tO(a),[tb,ob]=tO(b),o=oa+ob,r=o-10,ok=`viết ${r}, nhớ 1`;return{t:`Đặt tính rồi tính ${a} + ${b}.`,v:`<div class="opp"><span></span><span>${ta}</span><span>${oa}</span><span>+</span><span>${tb}</span><span>${ob}</span><i class="ln"></i><span></span><span>?</span><span>?</span></div>`,p:`Hàng đơn vị: ${oa} + ${ob} = ${o}. Viết mấy, nhớ mấy?`,sp:`${oa} cộng ${ob} bằng ${o}. Viết mấy, nhớ mấy?`,a:ok,c:shuf([ok,`viết ${o}, không nhớ`,`viết ${r+1}, nhớ 1`]),cls:'txt',x:vekXV(a,b,'+')}},
+ ()=>{const [a,b]=genVeks('-'),r=a-b;return{t:`Cửa hàng có ${a} quả bóng. Đã bán ${b} quả.`,v:base(a,'sm'),p:'Cửa hàng còn lại bao nhiêu quả bóng?',sp:`Cửa hàng có ${a} quả bóng. Đã bán ${b} quả. Cửa hàng còn lại bao nhiêu quả bóng?`,a:r,c:uniq3(r,[r+10,r-10,r+1],0,99),x:vekXV(a,b,'−')}}]);
+
+function dMulV(el){let a=2,b=3,hl=-1;
+  const draw=()=>{const done=hl>=b-1;
+    el.innerHTML=`<p class="ask">Mỗi đĩa có số táo bằng nhau. Bấm «Đếm theo đĩa».</p>
+    <div class="row">${stp('a',a,'Táo mỗi đĩa')}${stp('b',b,'Số đĩa')}</div>
+    <div class="grps">${range(b).map(i=>`<div class="grp ${i<=hl?'on':''}">${apples(a)}${i<=hl?`<em>${a*(i+1)}</em>`:''}</div>`).join('')}</div>
+    <div class="eq" style="font-size:clamp(26px,4.5vw,38px)">${range(b).map(()=>a).join(' + ')} = ${done?a*b:'?'}</div>
+    <div class="eq">${a} × ${b} = <b>${done?a*b:'?'}</b></div>
+    <p class="note">${a} được lấy ${b} lần, ta viết ${a} × ${b}. Đọc là «${vn(a)} nhân ${vn(b)}».</p>
+    <div class="row"><button type="button" class="btn" data-a="go">Đếm theo đĩa</button><button type="button" class="btn ghost" data-a="r">Làm lại</button></div>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const k=t.dataset.a,d=+t.dataset.d;stopT();
+    if(k==='a'){a=clamp(a+d,1,5);hl=-1}
+    if(k==='b'){b=clamp(b+d,1,6);hl=-1}
+    if(k==='r')hl=-1;
+    if(k==='go'){hl=-1;const id=setInterval(()=>{hl++;if(hl>=b-1){clearInterval(id);good();say(`${a} nhân ${b} bằng ${a*b}`)}else{tick();say(String(a*(hl+1)))}draw()},850);timers.push(id);return}
+    tick();draw()};
+  draw()}
+const qMulV=()=>pg([
+ ()=>{const a=pick([2,5]),b=rnd(1,6);return{v:grpsN(a,b),p:`${a} × ${b} = ?`,sp:`${a} nhân ${b} bằng mấy?`,a:a*b,c:near(a*b,1,30,a),x:why(grpsN(a,b,1),[`Có ${b} đĩa, mỗi đĩa ${a} quả: ${a} được lấy ${b} lần.`,`Đếm thêm ${a}: ${range(b).map(i=>a*(i+1)).join(', ')}.`,`${a} × ${b} = <b>${a*b}</b>.`])}},
+ ()=>{const a=pick([2,5]),b=rnd(1,10);return{v:'',p:`${a} × ${b} = ?`,sp:`${a} nhân ${b} bằng mấy?`,a:a*b,c:near(a*b,1,50,a),x:why(arrT(a,b),[`${a} × ${b} nghĩa là ${a} được lấy ${b} lần.`,`Đếm thêm ${a}: ${range(b).map(i=>a*(i+1)).join(', ')}.`,`${a} × ${b} = <b>${a*b}</b>.`])}},
+ ()=>{const a=rnd(2,5),b=rnd(2,5),r=`${a} × ${b}`;return{v:grpsN(a,b),p:'Phép nhân nào đúng với hình?',sp:'Phép nhân nào đúng với hình?',a:r,c:shuf([r,`${a} + ${b}`,`${a} × ${b+1}`]),cls:'txt',x:why(grpsN(a,b,1),[`Mỗi đĩa có ${a} quả. Có ${b} đĩa.`,`${a} được lấy ${b} lần: <b>${a} × ${b}</b> = ${a*b}.`])}},
+ ()=>{const a=rnd(2,5),b=rnd(2,4),r=`${a} × ${b}`;return{v:`<div class="eq" style="font-size:clamp(26px,5vw,40px)">${range(b).map(()=>a).join(' + ')}</div>`,p:'Tổng này bằng phép nhân nào?',sp:'Tổng này bằng phép nhân nào?',a:r,c:shuf([r,`${a} + ${b}`,`${a} × ${b+1}`]),cls:'txt',x:why(grpsN(a,b,1),[`Số ${a} được cộng ${b} lần.`,`Ta viết <b>${a} × ${b}</b> = ${a*b}.`])}}]);
+
+function dShareV(el){let k=2,N=10,d=0;
+  const draw=()=>{const done=d>=N;
+    el.innerHTML=`<p class="ask">Chia đều táo cho các bạn. Bấm «Chia đều» và xem mỗi bạn được mấy quả.</p>
+    <div class="row">${stp('k',k,'Số bạn')}${stp('n',N,'Số táo')}</div>
+    <div class="pile big" style="min-height:70px">${apples(N-d)}</div>
+    ${plates(k,i=>Math.floor(d/k)+(i<d%k?1:0),true)}
+    <div class="eq">${N} : ${k} = <b>${done?N/k:'?'}</b></div>
+    <p class="note">${done?`Mỗi bạn được ${N/k} quả. Thử lại bằng phép nhân: ${N/k} × ${k} = ${N}.`:d?'Lần lượt chia cho mỗi bạn một quả …':`Chia đều ${N} quả táo cho ${k} bạn. Ta viết ${N} : ${k}.`}</p>
+    <div class="row"><button type="button" class="btn" data-a="go">Chia đều</button><button type="button" class="btn ghost" data-a="r">Làm lại</button></div>`};
+  el.onclick=e=>{const t=e.target.closest('[data-a]');if(!t)return;const a=t.dataset.a,dd=+t.dataset.d;stopT();
+    if(a==='k'){k=clamp(k+dd,2,5);N=clamp(Math.round(N/k)*k,k,5*k);d=0}
+    if(a==='n'){N=clamp(N+dd*k,k,5*k);d=0}
+    if(a==='r')d=0;
+    if(a==='go'){d=0;draw();const id=setInterval(()=>{d++;if(d>=N){clearInterval(id);good();say(`${N} chia ${k} bằng ${N/k}`)}else tick();draw()},380);timers.push(id);return}
+    tick();draw()};
+  draw()}
+const qShareV=()=>pg([
+ ()=>{const k=pick([2,5]),m=rnd(1,5),N=k*m;return{v:`<div class="pile big" style="min-height:70px">${apples(N)}</div>${plates(k,()=>0)}`,p:`${N} : ${k} = ?`,sp:`${N} chia ${k} bằng mấy?`,a:m,c:uniq3(m,[m+1,m-1,k],1,10),x:why(plates(k,()=>m,true),[`Chia đều ${N} quả vào ${k} đĩa, mỗi lượt một quả.`,`Mỗi đĩa được ${m} quả.`,`${N} : ${k} = <b>${m}</b>.`])}},
+ ()=>{const k=pick([2,5]),m=rnd(2,5),N=k*m;return{t:`Có ${N} quả táo, chia đều cho ${k} bạn.`,v:`<div class="pile big" style="min-height:70px">${apples(N)}</div>`,p:'Mỗi bạn được mấy quả?',sp:`Có ${N} quả táo, chia đều cho ${k} bạn. Mỗi bạn được mấy quả?`,a:m,c:uniq3(m,[m+1,m-1,k],1,10),x:why(plates(k,()=>m,true),[`Ta làm phép chia ${N} : ${k}.`,`Mỗi bạn được ${m} quả.`,`${N} : ${k} = <b>${m}</b>.`])}},
+ ()=>{const k=pick([2,5]),m=rnd(2,5),N=k*m;return{t:`Có ${N} quả táo, xếp vào các đĩa, mỗi đĩa ${k} quả.`,v:`<div class="pile big" style="min-height:70px">${apples(N)}</div>`,p:'Xếp được mấy đĩa?',sp:`Có ${N} quả táo, xếp vào các đĩa, mỗi đĩa ${k} quả. Xếp được mấy đĩa?`,a:m,c:uniq3(m,[m+1,m-1,k],1,10),x:why(grpsN(k,m,1),[`Mỗi đĩa ${k} quả. Đếm thêm ${k}: ${range(m).map(i=>k*(i+1)).join(', ')}.`,`Được ${m} đĩa.`,`${N} : ${k} = <b>${m}</b>.`])}},
+ ()=>{const k=pick([2,5]),m=rnd(1,10),N=k*m;return{v:'',t:`${k} × ${m} = ${N}`,p:`${N} : ${k} = ?`,sp:`${k} nhân ${m} bằng ${N}. Vậy ${N} chia ${k} bằng mấy?`,a:m,c:uniq3(m,[m+1,m-1,k],1,10),x:why(arrT(k,m),['Phép chia là phép tính ngược của phép nhân.',`Vì ${k} × ${m} = ${N}, nên ${N} : ${k} = <b>${m}</b>.`])}}]);
+
+const TIPSV={2:'Đếm thêm 2: 2, 4, 6, 8, 10 … Nhân 2 là gấp đôi: 6 + 6 = 12.',3:'Đếm thêm 3: 3, 6, 9, 12, 15, 18, 21, 24, 27, 30.',4:'Gấp đôi hai lần. 4 × 7: gấp đôi 7 là 14, gấp đôi 14 là 28.',5:'Kết quả luôn tận cùng là 0 hoặc 5: 5, 10, 15, 20 …',6:'6 nhân với số chẵn thì chữ số cuối giống số đó: 6 × 4 = 24, 6 × 8 = 48.',7:'Nhớ một mốc rồi đếm thêm 7: 7 × 5 = 35, 7 × 6 = 42, 7 × 7 = 49.',8:'Gấp đôi bảng nhân 4: 4 × 6 = 24, nên 8 × 6 = 24 + 24 = 48.',9:'Mẹo ngón tay: gập ngón tay thứ mấy thì bên trái là số chục, bên phải là số đơn vị.'};
+function dTabV(el){let t=9,k=3;
+  const draw=()=>{el.innerHTML=`<p class="ask">Chọn một bảng nhân. Chạm vào một phép tính để xem hình.</p>
+    <div class="tabs">${range(8).map(i=>`<button type="button" class="nb ${i+2===t?'on':''}" data-a="t" data-v="${i+2}" aria-label="Bảng nhân ${i+2}">${i+2}</button>`).join('')}</div>
+    <div class="facts">${range(10).map(i=>`<button type="button" class="fact ${i+1===k?'on':''}" data-a="k" data-v="${i+1}">${t} × ${i+1} = ${t*(i+1)}</button>`).join('')}</div>
+    ${arr(t,k)}
+    <div class="eq">${t} × ${k} = <b>${t*k}</b></div>
+    <p class="note">${t} được lấy ${k} lần: ${k} hàng, mỗi hàng ${t} chấm.</p>
+    ${t===9?`${hand(k)}<p class="note">Gập ngón tay thứ ${k}: bên trái còn ${k-1} ngón, bên phải còn ${10-k} ngón. Được ${9*k}.</p>`:''}
+    <div class="tip" style="text-align:left;max-width:520px"><h3>Mẹo bảng nhân ${t}</h3><p>${TIPSV[t]}</p></div>`};
+  el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=+b.dataset.v;
+    if(b.dataset.a==='t')t=v;else k=v;
+    tick();say(`${t} nhân ${k} bằng ${t*k}`);draw()};
+  draw()}
+const tabXV=(t,k)=>why(`${arrT(t,k)}${t===9?hand(k):''}`,[`${t} × ${k}: ${t} được lấy ${k} lần, có ${k} hàng, mỗi hàng ${t} chấm.`,`Đếm thêm ${t}: ${range(k).map(i=>t*(i+1)).join(', ')}.`,t===9?`Mẹo ngón tay: gập ngón thứ ${k}. ${k-1} ngón bên trái và ${10-k} ngón bên phải là ${9*k}.`:TIPSV[t],`${t} × ${k} = <b>${t*k}</b>.`]);
+const qTabV=()=>pg([
+ ()=>{const t=rnd(3,9),k=rnd(2,10);return{v:arr(t,k),p:`${t} × ${k} = ?`,sp:`${t} nhân ${k} bằng mấy?`,a:t*k,c:near(t*k,2,90,t),x:tabXV(t,k)}},
+ ()=>{const t=rnd(2,9),k=rnd(2,9);return{v:'',p:`${t} × ${k} = ?`,sp:`${t} nhân ${k} bằng mấy?`,a:t*k,c:near(t*k,2,90,t),x:tabXV(t,k)}},
+ ()=>{const t=rnd(2,9),k=rnd(2,9),n=t*k;return{v:`<div class="row">${arr(t,1)}<span class="sign">× ?</span></div>`,p:`${t} × ? = ${n}`,sp:`${t} nhân mấy bằng ${n}?`,a:k,c:near(k,1,10),x:why(`<div class="chips">${range(10).map(i=>`<span class="${t*(i+1)===n?'ok':t*(i+1)<n?'on':''}">${t*(i+1)}</span>`).join('')}</div>`,[`Đếm thêm ${t} cho đến khi được ${n}.`,`Con đếm được ${k} lần.`,`${t} × <b>${k}</b> = ${n}.`])}},
+ ()=>{const t=rnd(3,9),k=rnd(2,9);return{t:`Mỗi hộp có ${t} cái bút chì. Có ${k} hộp như thế.`,v:arr(t,k),p:'Có tất cả bao nhiêu cái bút chì?',sp:`Mỗi hộp có ${t} cái bút chì. Có ${k} hộp như thế. Có tất cả bao nhiêu cái bút chì?`,a:t*k,c:near(t*k,2,90,t),x:tabXV(t,k)}}]);
+
+function dDivV(el){let t=6,k=4;
+  const draw=()=>{const n=t*k;el.innerHTML=`<p class="ask">Chọn một bảng chia. Chạm vào một phép chia để xem hình.</p>
+    <div class="tabs">${range(8).map(i=>`<button type="button" class="nb ${i+2===t?'on':''}" data-a="t" data-v="${i+2}" aria-label="Bảng chia ${i+2}">${i+2}</button>`).join('')}</div>
+    <div class="facts">${range(10).map(i=>`<button type="button" class="fact ${i+1===k?'on':''}" data-a="k" data-v="${i+1}">${t*(i+1)} : ${t} = ${i+1}</button>`).join('')}</div>
+    ${arrT(t,k)}
+    <div class="eq">${n} : ${t} = <b>${k}</b></div>
+    <p class="note">Xếp ${n} chấm thành các hàng, mỗi hàng ${t} chấm, được ${k} hàng. Vì ${t} × ${k} = ${n} nên ${n} : ${t} = ${k}.</p>
+    <div class="tip" style="text-align:left;max-width:520px"><h3>Mẹo</h3><p>Muốn tính ${n} : ${t}, hãy nhớ bảng nhân ${t}: ${t} nhân mấy bằng ${n}? ${t} × ${k} = ${n}.</p></div>`};
+  el.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const v=+b.dataset.v;
+    if(b.dataset.a==='t')t=v;else k=v;
+    tick();say(`${t*k} chia ${t} bằng ${k}`);draw()};
+  draw()}
+const qDivV=()=>pg([
+ ()=>{const t=rnd(2,9),k=rnd(1,10),n=t*k;return{v:'',p:`${n} : ${t} = ?`,sp:`${n} chia ${t} bằng mấy?`,a:k,c:near(k,1,10),x:why(arrT(t,k),[`Nhớ bảng nhân ${t}: ${t} nhân mấy bằng ${n}?`,`${t} × ${k} = ${n}.`,`Vậy ${n} : ${t} = <b>${k}</b>.`])}},
+ ()=>{const t=rnd(2,9),k=rnd(2,9),n=t*k;return{t:`Có ${n} cái bánh, xếp vào các hộp, mỗi hộp ${t} cái.`,v:arr(t,k),p:'Xếp được mấy hộp?',sp:`Có ${n} cái bánh, xếp vào các hộp, mỗi hộp ${t} cái. Xếp được mấy hộp?`,a:k,c:near(k,1,10),x:why(arrT(t,k),[`Mỗi hàng là một hộp ${t} cái.`,`Đếm thêm ${t} đến ${n}: được ${k} hàng.`,`${n} : ${t} = <b>${k}</b> (hộp).`])}},
+ ()=>{const t=rnd(2,9),k=rnd(2,9),n=t*k;return{t:`Chia đều ${n} cái kẹo cho ${k} bạn.`,v:'',p:'Mỗi bạn được mấy cái kẹo?',sp:`Chia đều ${n} cái kẹo cho ${k} bạn. Mỗi bạn được mấy cái kẹo?`,a:t,c:near(t,1,10),x:why(arrT(t,k),[`Ta làm phép chia ${n} : ${k}. Mỗi hàng là phần của một bạn.`,`Vì ${t} × ${k} = ${n}, nên mỗi bạn được ${t} cái.`,`${n} : ${k} = <b>${t}</b>.`])}},
+ ()=>{const t=rnd(2,9),k=rnd(2,9),n=t*k;return{v:'',t:`${t} × ${k} = ${n}`,p:`${n} : ${k} = ?`,sp:`${t} nhân ${k} bằng ${n}. Vậy ${n} chia ${k} bằng mấy?`,a:t,c:near(t,1,10),x:why(arrT(t,k),['Lấy tích chia cho thừa số này thì được thừa số kia.',`${n} : ${t} = ${k} và ${n} : ${k} = <b>${t}</b>.`])}}]);
+
+const ALLQV=[qCountV,qCmpV,qAddV,qSubV,qShapeV,qPlaceV,qTOV,qTenV,qMinus10V,qVeksV,qMulV,qShareV,qTabV,qDivV];
+const qMixV=()=>pick(ALLQV)();
+function dMixV(el){el.innerHTML=`<p class="ask">Ở đây có 10 câu hỏi từ tất cả các bài. Nếu con trả lời sai, app sẽ giải thích bằng hình.</p>
+  <div class="row">${frameN(range(10).map(i=>i<7?'r':i<10?'b':''))}${croc('<')}</div>
+  <div class="tray wide">${apples(3)}<span class="plus">+</span>${apples(2,'g')}</div>
+  <button type="button" class="btn" data-a="go">Bắt đầu luyện tập</button>`;
+  el.onclick=e=>{if(e.target.closest('[data-a=go]'))quiz()}}
+
 /* ---------- Leksjoner ---------- */
 const T=(h,p)=>({h,p});
 const LS=[
@@ -933,19 +1249,66 @@ const LS=[
  {g:3,t:'Omkrets og areal'},
  {g:3,t:'Handle med kroner'}];
 const GR={1:'Telle, sammenligne, pluss og minus opp til 10',2:'Tierovergang, tall til 100, gange og deling',3:'Gangetabellen, større tall, brøk og måling'};
-const ready=LS.filter(l=>l.d);
+const GRV={1:'Số đến 100, cộng trừ trong phạm vi 10 và không nhớ đến 100, hình phẳng',2:'Cộng trừ qua 10 và có nhớ, phép nhân, phép chia',3:'Bảng nhân, bảng chia, số lớn hơn, phân số, chu vi và diện tích'};
+const LSV=[
+ {id:'vn-tong-hop',g:0,t:'Luyện tập tổng hợp',s:'10 câu từ tất cả các bài',d:dMixV,q:qMixV,tips:[T('Nghe đề','Bấm «Nghe» để nghe lại câu hỏi.'),T('Nhìn hình','Hình giúp con suy nghĩ. Đếm táo và chấm tròn.'),T('Sai cũng không sao','Nếu sai, app chỉ cho con cách nghĩ. Rồi con thử lại.')]},
+ {id:'vn-dem',g:1,t:'Các số từ 0 đến 10',s:'Chạm vào từng quả táo và đếm',d:dCountV,q:qCountV,tips:[T('Mỗi quả một số','Chỉ vào từng quả và đọc một số. Không bỏ sót, không đếm hai lần.'),T('Số cuối là đáp án','Số cuối cùng con đọc cho biết có bao nhiêu quả.'),T('Số 0','Không có quả nào thì ta viết số 0.'),T('Liền trước, liền sau','Số liền sau thì thêm 1, số liền trước thì bớt 1.')]},
+ {id:'vn-so-sanh',g:1,t:'Lớn hơn, bé hơn, bằng nhau',s:'Chú cá sấu tham ăn',d:dCmpV,q:qCmpV,tips:[T('Dấu > và <','Đầu nhọn luôn chỉ vào số bé hơn: 5 > 3 và 3 < 5.'),T('Cá sấu tham ăn','Cá sấu há miệng về phía số lớn hơn.'),T('Dấu =','Hai bên nhiều bằng nhau thì dùng dấu =.')]},
+ {id:'vn-cong-10',g:1,t:'Phép cộng trong phạm vi 10',s:'Gộp lại và đếm tiếp',d:dAddV,q:qAddV,tips:[T('Cộng là gộp lại','3 quả táo đỏ và 2 quả táo xanh, gộp lại là 5 quả.'),T('Đếm tiếp từ số lớn','2 + 6: nhớ 6 trong đầu, đếm tiếp 7, 8.'),T('Đổi chỗ','3 + 4 = 4 + 3. Đổi chỗ các số thì kết quả không đổi.'),T('Cộng với 0','Số nào cộng với 0 cũng bằng chính số đó.')]},
+ {id:'vn-tru-10',g:1,t:'Phép trừ trong phạm vi 10',s:'Ăn táo và xem còn lại mấy quả',d:dSubV,q:qSubV,tips:[T('Trừ là bớt đi','Có 7 quả, ăn 3 quả, còn 4 quả: 7 − 3 = 4.'),T('Đếm lùi','8 − 2: từ 8 lùi 2 bước: 7, 6. Kết quả là 6.'),T('Nghĩ đến phép cộng','8 − 3 = ? Nghĩ: 3 cộng mấy bằng 8? 3 + 5 = 8, vậy 8 − 3 = 5.')]},
+ {id:'vn-hinh',g:1,t:'Hình vuông, tròn, tam giác, chữ nhật',s:'Nhận biết và đếm hình',d:dShapeV,q:qShapeV,tips:[T('Hình vuông','4 cạnh dài bằng nhau.'),T('Hình chữ nhật','4 cạnh: 2 cạnh dài, 2 cạnh ngắn.'),T('Hình tam giác','3 cạnh.'),T('Hình tròn','Không có cạnh, không có góc. Tìm quanh nhà: mặt đồng hồ, cái đĩa.')]},
+ {id:'vn-chuc-don-vi',g:1,t:'Các số đến 100: chục và đơn vị',s:'Thanh chục, khối đơn vị và so sánh số',d:dPlaceV,q:qPlaceV,tips:[T('Chục trước','47 gồm 4 chục và 7 đơn vị: 47 = 40 + 7.'),T('10 đơn vị là 1 chục','Có 10 khối nhỏ thì đổi thành 1 thanh chục.'),T('Đọc số','Đọc hàng chục trước: 47 là «bốn mươi bảy», 21 là «hai mươi mốt», 25 là «hai mươi lăm».'),T('So sánh','Số nào nhiều chục hơn thì lớn hơn. Chục bằng nhau thì so sánh đơn vị.')]},
+ {id:'vn-cong-tru-100',g:1,t:'Cộng, trừ không nhớ trong phạm vi 100',s:'Đặt tính rồi tính',d:dTOV,q:qTOV,tips:[T('Đặt tính thẳng cột','Đơn vị thẳng cột đơn vị, chục thẳng cột chục.'),T('Tính từ phải sang trái','Tính hàng đơn vị trước, rồi đến hàng chục.'),T('Số tròn chục','30 + 40 giống 3 + 4, chỉ là chục: 3 chục + 4 chục = 7 chục = 70.')]},
+ {g:1,t:'Đo độ dài: xăng-ti-mét'},
+ {g:1,t:'Xem giờ đúng, các ngày trong tuần'},
+ {id:'vn-cong-qua-10',g:2,t:'Phép cộng qua 10',s:'Tách số để được 10',d:dTenV,q:qTenV,tips:[T('Các cặp số tạo thành 10','1 và 9, 2 và 8, 3 và 7, 4 và 6, 5 và 5.'),T('Tách để được 10','8 + 5: 8 cần 2 để được 10. Tách 5 thành 2 và 3. 10 + 3 = 13.'),T('10 cộng một số','10 + 3 = 13: 1 chục và 3 đơn vị.')]},
+ {id:'vn-tru-qua-10',g:2,t:'Phép trừ qua 10',s:'Trừ về 10 trước',d:dMinus10V,q:qMinus10V,tips:[T('Trừ về 10 trước','13 − 5: bớt 3 trước để được 10, rồi bớt tiếp 2: còn 8.'),T('Tách số trừ','5 tách thành 3 và 2: phần đầu đưa về 10, phần sau trừ tiếp.'),T('Nghĩ đến phép cộng','13 − 5 = ? Nghĩ: 5 cộng mấy bằng 13? 5 + 8 = 13.')]},
+ {id:'vn-co-nho-100',g:2,t:'Cộng, trừ có nhớ trong phạm vi 100',s:'Xem 10 đơn vị thành 1 chục và ngược lại',d:dVeks,q:qVeksV,tips:[T('Cộng có nhớ','37 + 44: 7 + 4 = 11, viết 1 nhớ 1. 3 + 4 = 7, thêm 1 bằng 8, viết 8. Kết quả 81.'),T('Trừ có nhớ','52 − 27: 2 không trừ được 7, lấy 12 trừ 7 bằng 5, viết 5 nhớ 1. 2 thêm 1 bằng 3, 5 trừ 3 bằng 2, viết 2. Kết quả 25.'),T('Thử lại','Lấy kết quả cộng với số trừ: 25 + 27 = 52. Đúng rồi!')]},
+ {id:'vn-nhan',g:2,t:'Phép nhân, bảng nhân 2 và 5',s:'Các nhóm bằng nhau',d:dMulV,q:qMulV,tips:[T('Phép nhân','2 được lấy 3 lần: 2 + 2 + 2 = 6, ta viết 2 × 3 = 6.'),T('Bảng nhân 2','Đếm thêm 2: 2, 4, 6, 8, 10, 12, 14, 16, 18, 20.'),T('Bảng nhân 5','Đếm thêm 5: 5, 10, 15, 20, 25, 30, 35, 40, 45, 50.'),T('Thừa số và tích','Trong 2 × 3 = 6, số 2 và 3 là thừa số, 6 là tích.')]},
+ {id:'vn-chia',g:2,t:'Phép chia, bảng chia 2 và 5',s:'Chia đều cho mọi người',d:dShareV,q:qShareV,tips:[T('Chia đều','Mỗi bạn được số quả bằng nhau. Lần lượt chia cho mỗi bạn một quả.'),T('Dấu chia','Ta viết 10 : 2 = 5, đọc là «mười chia hai bằng năm».'),T('Dùng phép nhân','2 × 5 = 10, nên 10 : 2 = 5 và 10 : 5 = 2.'),T('Số bị chia, số chia, thương','Trong 10 : 2 = 5, 10 là số bị chia, 2 là số chia, 5 là thương.')]},
+ {g:2,t:'Các số trong phạm vi 1000'},
+ {g:2,t:'Ngày, giờ, phút'},
+ {g:2,t:'Ki-lô-gam, lít, mét'},
+ {g:2,t:'Tiền Việt Nam'},
+ {g:2,t:'Đường gấp khúc, hình tứ giác'},
+ {g:2,t:'Có thể, chắc chắn, không thể'},
+ {id:'vn-bang-nhan',g:3,t:'Bảng nhân 2 đến 9',s:'Hình chấm và mẹo ngón tay cho bảng nhân 9',d:dTabV,q:qTabV,tips:[T('Đổi chỗ thừa số','3 × 8 = 8 × 3. Biết một phép thì biết luôn phép kia, chỉ cần nhớ nửa bảng.'),T('Nhân với 1 và 10','Nhân với 1 thì giữ nguyên số đó. Nhân với 10 thì viết thêm một chữ số 0.'),T('Mẹo bảng nhân 9','Gập ngón tay thứ mấy: bên trái là chục, bên phải là đơn vị.')]},
+ {id:'vn-bang-chia',g:3,t:'Bảng chia 2 đến 9',s:'Dùng bảng nhân để chia',d:dDivV,q:qDivV,tips:[T('Chia là ngược của nhân','Vì 6 × 4 = 24, nên 24 : 6 = 4 và 24 : 4 = 6.'),T('Hỏi bảng nhân','24 : 6 = ? Hỏi: 6 nhân mấy bằng 24?'),T('Chia cho 1','Số nào chia cho 1 cũng bằng chính số đó.')]},
+ {g:3,t:'Các số đến 10 000 và 100 000'},
+ {g:3,t:'Nhân, chia với số có một chữ số'},
+ {g:3,t:'Biểu thức số, tìm thành phần chưa biết'},
+ {g:3,t:'Một phần hai, một phần ba …'},
+ {g:3,t:'Góc vuông, trung điểm'},
+ {g:3,t:'Chu vi và diện tích'},
+ {g:3,t:'Mi-li-mét, gam, mi-li-lít, nhiệt độ'},
+ {g:3,t:'Số La Mã'}];
+const VN=()=>S.prog==='vn',prog=()=>VN()?LSV:LS,ready=()=>prog().filter(l=>l.d);
 const best=id=>S.best[id]||0;
 
+const PAR={no:[$('#parSP').innerHTML,$('#parRP').innerHTML],vn:['Dấu nhân là “×”, dấu chia là “:”. 2 × 3 nghĩa là 2 được lấy 3 lần: 2 + 2 + 2. Cộng, trừ có nhớ thì đặt tính, tính từ phải sang trái: “viết …, nhớ …”.','Trang đọc bằng tiếng Việt nếu máy có giọng tiếng Việt (iPad, iPhone thường có sẵn). Nếu không có, chỉ nghe tiếng “ting”.']};
 function header(){
-  $('#tally').textContent=Object.values(S.best).reduce((s,v)=>s+v,0);
-  $('#snd').textContent='Lyd: '+(S.sound?'på':'av');
-  const nx=ready.find(l=>l.g&&best(l.id)<4)||ready[1];
-  $('#next').href='#'+nx.id;$('#next').textContent='Fortsett: '+nx.t+' →';
+  const V=VN(),R=ready();document.documentElement.lang=V?'vi':'nb';
+  $('#tally').textContent=R.reduce((s,l)=>s+best(l.id),0);
+  $('#snd').textContent=V?'Âm thanh: '+(S.sound?'bật':'tắt'):'Lyd: '+(S.sound?'på':'av');
+  const nx=R.find(l=>l.g&&best(l.id)<4)||R[1];
+  $('#next').href='#'+nx.id;$('#next').textContent=(V?'Học tiếp: ':'Fortsett: ')+nx.t+' →';
+  $('#hT').textContent=V?'Linh học toán':'Linh lærer matte';
+  $('#hP').textContent=V?'Toán lớp 1 đến lớp 3 theo chương trình Việt Nam, có hình minh họa. Chạm để khám phá, chạm để luyện tập.':'Matte for 1. til 3. trinn med bilder. Trykk for å utforske, trykk for å øve.';
+  $('#back').textContent=V?'← Tất cả bài học':'← Alle leksjoner';
+  $('#stw').textContent=V?'sao':'stjerner';
+  $('#prog').textContent=V?'Norsk matte':'Toán Việt Nam';$('#prog').lang=V?'nb':'vi';
+  $('#mixA').href=V?'#vn-tong-hop':'#blandet';
+  $('#mixG').textContent=V?'Bắt đầu →':'Start →';$('#mixB').textContent=V?'Luyện tập tổng hợp':'Blandet øving';
+  $('#mixS').textContent=V?'10 câu từ tất cả các bài. Nếu Linh trả lời sai, app sẽ giải thích bằng hình.':'10 oppgaver fra alle leksjonene. Svarer Linh feil, kommer en forklaring med bilder.';
+  $('#parSH').textContent=V?'Giống cách học ở trường Việt Nam':'Giống cách học ở trường Na Uy';
+  $('#parSP').innerHTML=PAR[V?'vn':'no'][0];$('#parRP').innerHTML=PAR[V?'vn':'no'][1];
+  $('#pracT').textContent=V?'Luyện tập: 10 câu':'Øv: 10 oppgaver';
+  $('#expl').textContent=V?'Quay lại khám phá':'Tilbake til å utforske';
 }
 function renderHome(){
-  $('#grades').innerHTML=[1,2,3].map(g=>{let i=0;return `<div class="grade g${g}"><div class="gh"><h2>${g}. trinn</h2><p>${GR[g]}</p></div><ol class="path">${LS.filter(l=>l.g===g).map(l=>{i++;
-    return l.d?`<li><a class="stop on" href="#${l.id}"><span class="n">${i}</span><span><span class="t">${l.t}</span><small>${best(l.id)?`${starI()} ${best(l.id)} av 5 stjerner`:l.s}</small></span></a></li>`
-    :`<li class="stop off"><span class="n">${i}</span><span><span class="t">${l.t}</span><small>Kommer snart</small></span></li>`}).join('')}</ol></div>`}).join('')}
+  $('#grades').innerHTML=[1,2,3].map(g=>{let i=0;return `<div class="grade g${g}"><div class="gh"><h2>${VN()?'Lớp '+g:g+'. trinn'}</h2><p>${(VN()?GRV:GR)[g]}</p></div><ol class="path">${prog().filter(l=>l.g===g).map(l=>{i++;
+    return l.d?`<li><a class="stop on" href="#${l.id}"><span class="n">${i}</span><span><span class="t">${l.t}</span><small>${best(l.id)?`${starI()} ${best(l.id)} ${VN()?'/ 5 sao':'av 5 stjerner'}`:l.s}</small></span></a></li>`
+    :`<li class="stop off"><span class="n">${i}</span><span><span class="t">${l.t}</span><small>${VN()?'Sắp có':'Kommer snart'}</small></span></li>`}).join('')}</ol></div>`}).join('')}
 
 let cur=null;
 const stage=$('#stage');
@@ -955,15 +1318,15 @@ function quiz(){stopT();$('#expl').hidden=false;$('#prac').hidden=true;
   const L=cur;let i=0,ok=0,first=true,miss=[],q=L.q();
   const nextQ=again=>{const f=again&&q.g?q.g:L.q;let n=f(),t=0;while(n.p===q.p&&t++<8)n=f();if(again&&q.g)n.g=q.g;q=n};
   const esc=s=>String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;');
-  const draw=()=>{stage.innerHTML=`<div class="qtop"><div class="pips" aria-label="Oppgave ${i+1} av ${QN}">${range(QN).map(j=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div><span class="row" style="gap:4px">${q.sp?'<button type="button" class="link" data-a="h">Hør</button>':''}<button type="button" class="link" data-a="x">Avslutt</button></span></div>
+  const draw=()=>{stage.innerHTML=`<div class="qtop"><div class="pips" aria-label="${VN()?`Câu ${i+1} / ${QN}`:`Oppgave ${i+1} av ${QN}`}">${range(QN).map(j=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div><span class="row" style="gap:4px">${q.sp?`<button type="button" class="link" data-a="h">${VN()?'Nghe':'Hør'}</button>`:''}<button type="button" class="link" data-a="x">${VN()?'Dừng':'Avslutt'}</button></span></div>
     ${q.t?`<p class="story">${q.t}</p>`:''}<div class="qv">${q.v}</div><p class="qp">${esc(q.p)}</p>
     <div class="chs ${q.cls||''}">${q.c.map((c,j)=>`<button type="button" class="ch" data-a="c" data-v="${j}" aria-label="${esc(c)}">${q.cl?q.cl[j]:esc(c)}</button>`).join('')}</div><p class="hint" aria-live="polite"></p>`;
     if(q.sp)say(q.sp)};
-  const end=()=>{const st=Math.round(ok/2);if(st>best(L.id)){S.best[L.id]=st;save()}header();
-    stage.innerHTML=`<div class="done"><div class="bigstars">${range(5).map(j=>starI(j<st?'':'x')).join('')}</div><h3>${ok>=9?'Kjempebra!':ok>=6?'Bra jobba!':'Øv litt til, du klarer det!'}</h3><p>Linh fikk riktig på første forsøk på ${ok} av ${QN}.</p>
-    ${miss.length?`<div class="tip" style="text-align:left;max-width:460px"><h3>Disse kan vi øve mer på</h3><p>${miss.map(esc).join('&nbsp;&nbsp; ')}</p></div>`:''}
-    <div class="row"><button type="button" class="btn" data-a="again">Spill igjen</button><button type="button" class="btn ghost" data-a="x">Tilbake til å utforske</button></div></div>`;
-    ok>=6?good():tone([392,523]);say(ok>=9?'Kjempebra':ok>=6?'Bra jobba':'Øv litt til, du klarer det');pbest()};
+  const end=()=>{const st=Math.round(ok/2),V=VN(),hd=ok>=9?(V?'Giỏi quá!':'Kjempebra!'):ok>=6?(V?'Làm tốt lắm!':'Bra jobba!'):(V?'Luyện thêm chút nữa, con làm được mà!':'Øv litt til, du klarer det!');if(st>best(L.id)){S.best[L.id]=st;save()}header();
+    stage.innerHTML=`<div class="done"><div class="bigstars">${range(5).map(j=>starI(j<st?'':'x')).join('')}</div><h3>${hd}</h3><p>${V?`Linh đúng ngay lần đầu ${ok} / ${QN} câu.`:`Linh fikk riktig på første forsøk på ${ok} av ${QN}.`}</p>
+    ${miss.length?`<div class="tip" style="text-align:left;max-width:460px"><h3>${V?'Những câu cần luyện thêm':'Disse kan vi øve mer på'}</h3><p>${miss.map(esc).join('&nbsp;&nbsp; ')}</p></div>`:''}
+    <div class="row"><button type="button" class="btn" data-a="again">${V?'Làm lại':'Spill igjen'}</button><button type="button" class="btn ghost" data-a="x">${V?'Quay lại khám phá':'Tilbake til å utforske'}</button></div></div>`;
+    ok>=6?good():tone([392,523]);say(hd.replace('!',''));pbest()};
   stage.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
     if(a==='x'){openDemo();return}
     if(a==='h'){say(q.sp);return}
@@ -971,25 +1334,27 @@ function quiz(){stopT();$('#expl').hidden=false;$('#prac').hidden=true;
     if(a!=='c'||b.disabled)return;
     const hint=stage.querySelector('.hint');
     if(String(q.c[+b.dataset.v])===String(q.a)){b.classList.add('yes');stage.querySelectorAll('.ch').forEach(x=>x.disabled=true);good();
-      if(first){ok++;say('Riktig');b.insertAdjacentHTML('beforeend','<span class="plus1">+1</span>')}else{hint.textContent='Riktig! Nå skjønner du det.';say('Riktig, nå skjønner du det')}
+      if(first){ok++;say(VN()?'Đúng rồi':'Riktig');b.insertAdjacentHTML('beforeend','<span class="plus1">+1</span>')}else{hint.textContent=VN()?'Đúng rồi! Giờ con hiểu rồi.':'Riktig! Nå skjønner du det.';say(VN()?'Đúng rồi, giờ con hiểu rồi':'Riktig, nå skjønner du det')}
       const wasFirst=first;const id=setTimeout(()=>{i++;first=true;if(i>=QN)end();else{nextQ(!wasFirst);draw()}},wasFirst?1000:1700);timers.push(id)}
     else{if(first)miss.push(q.p);first=false;b.classList.add('no');b.disabled=true;bad();
-      const qv=stage.querySelector('.qv');qv.innerHTML=q.x;hint.textContent='Se på bildet over, og prøv igjen.';say('Ikke helt. Se på bildet, og prøv igjen.');
+      const qv=stage.querySelector('.qv');qv.innerHTML=q.x;hint.textContent=VN()?'Con xem hình ở trên rồi thử lại nhé.':'Se på bildet over, og prøv igjen.';say(VN()?'Chưa đúng. Con xem hình rồi thử lại nhé.':'Ikke helt. Se på bildet, og prøv igjen.');
       try{qv.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(e){}}};
   draw()}
-const pbest=()=>{const b=best(cur.id);$('#pbest').innerHTML=b?`Rekord: ${range(5).map(j=>j<b?starI():'').join('')} ${b} av 5 stjerner`:`${QN} oppgaver. Trykk på riktig svar.`};
+const pbest=()=>{const b=best(cur.id);$('#pbest').innerHTML=VN()?(b?`Kỷ lục: ${range(5).map(j=>j<b?starI():'').join('')} ${b} / 5 sao`:`${QN} câu. Chạm vào đáp án đúng.`):(b?`Rekord: ${range(5).map(j=>j<b?starI():'').join('')} ${b} av 5 stjerner`:`${QN} oppgaver. Trykk på riktig svar.`)};
 
 function route(){stopT();header();
-  const id=location.hash.slice(1),L=ready.find(l=>l.id===id);
+  const id=location.hash.slice(1);if(id&&!ready().some(l=>l.id===id)&&(VN()?LS:LSV).some(l=>l.id===id&&l.d)){S.prog=VN()?'no':'vn';save();header()}
+  const L=ready().find(l=>l.id===id);
   $('#home').hidden=!!L;$('#next').hidden=!!L;$('#lesson').hidden=!L;$('#hHome').hidden=!!L;$('#hLesson').hidden=!L;
   if(!L){renderHome();return}
-  cur=L;$('#lt').textContent=L.t;$('#ls').textContent=(L.g?L.g+'. trinn. ':'Alle trinn. ')+L.s+'.';
+  cur=L;$('#lt').textContent=L.t;$('#ls').textContent=(L.g?(VN()?`Lớp ${L.g}. `:L.g+'. trinn. '):(VN()?'Tất cả các lớp. ':'Alle trinn. '))+L.s+'.';
   $('#tips').innerHTML=L.tips.map(t=>`<div class="tip"><h3>${t.h}</h3><p>${t.p}</p></div>`).join('');
   pbest();openDemo();window.scrollTo(0,0)}
 
 $('#prac').onclick=quiz;
 $('#expl').onclick=openDemo;
-$('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound){tick();say('Hei, Linh')}else{try{speechSynthesis.cancel()}catch(e){}}};
+$('#prog').onclick=()=>{S.prog=VN()?'no':'vn';save();try{speechSynthesis.cancel()}catch(e){}if(location.hash&&location.hash!=='#'){location.hash=''}else route();window.scrollTo(0,0)};
+$('#snd').onclick=()=>{S.sound=!S.sound;save();header();if(S.sound){tick();say(VN()?'Chào Linh':'Hei, Linh')}else{try{speechSynthesis.cancel()}catch(e){}}};
 addEventListener('hashchange',route);
 try{speechSynthesis.getVoices()}catch(e){}
 window.claude?.hot?.snapshot?.(()=>({best:S.best,sound:S.sound}));
